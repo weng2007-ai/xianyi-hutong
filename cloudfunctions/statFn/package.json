@@ -1,0 +1,9 @@
+{
+  "name": "statFn",
+  "version": "1.0.0",
+  "description": "统计云函数：首页公益数据、个人统计、平台总览",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

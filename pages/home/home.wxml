@@ -1,0 +1,101 @@
+<!--pages/home/home.wxml-->
+<view class="home-page">
+  <!-- 顶部问候区 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="greeting">
+        <text class="greeting-text">你好，{{userInfo.name || '同学'}}</text>
+        <text class="greeting-sub">让闲置流转，让爱心传递</text>
+      </view>
+      <!-- 搜索入口（占位） -->
+      <view class="search-box" bindtap="goSearch">
+        <text class="search-icon">🔍</text>
+        <text class="search-placeholder">搜索闲置物品</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播Banner -->
+  <swiper class="banner-swiper" indicator-dots circular autoplay interval="4000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" style="background:{{item.color}}">
+        <text class="banner-title">{{item.title}}</text>
+        <text class="banner-desc">{{item.desc}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 活动公告 -->
+  <view class="notice-bar">
+    <text class="notice-icon">📢</text>
+    <swiper class="notice-swiper" vertical autoplay interval="3000" circular>
+      <swiper-item wx:for="{{notices}}" wx:key="index">
+        <text class="notice-text">{{item}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 公益数据总览 -->
+  <view class="stats-card card">
+    <view class="stats-title">公益数据总览</view>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="stats-num text-primary">{{stats.tradeAmount}}</text>
+        <text class="stats-label">累计交易(元)</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-num text-accent">{{stats.donationCount}}</text>
+        <text class="stats-label">累计捐赠</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-num text-primary">{{stats.totalWeight}}</text>
+        <text class="stats-label">捐赠物资(kg)</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-num text-accent">{{stats.fundBalance}}</text>
+        <text class="stats-label">公益结余(元)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能入口 -->
+  <view class="quick-entry card">
+    <view class="quick-item" bindtap="goPublish">
+      <view class="quick-icon quick-icon-green">📷</view>
+      <text class="quick-text">发布闲置</text>
+    </view>
+    <view class="quick-item" bindtap="goDonate">
+      <view class="quick-icon quick-icon-orange">❤️</view>
+      <text class="quick-text">公益捐赠</text>
+    </view>
+    <view class="quick-item" bindtap="goChat">
+      <view class="quick-icon quick-icon-green">🤖</view>
+      <text class="quick-text">AI客服</text>
+    </view>
+    <view class="quick-item" bindtap="goTrace">
+      <view class="quick-icon quick-icon-orange">📍</view>
+      <text class="quick-text">溯源查询</text>
+    </view>
+  </view>
+
+  <!-- 推荐商品（占位） -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门闲置</text>
+      <text class="section-more" bindtap="goMarket">查看更多 ></text>
+    </view>
+    <view class="recommend-list">
+      <view class="recommend-item" wx:for="{{recommendList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <view class="recommend-img" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
+        <view class="recommend-info">
+          <text class="recommend-title">{{item.title}}</text>
+          <text class="price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{recommendList.length === 0}}">
+      <text class="empty-state-text">暂时还没有闲置物品，快去发布第一件吧～</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,100 @@
+<!--pages/donate/donate.wxml-->
+<view class="donate-page">
+  <!-- 公益Banner -->
+  <view class="donate-banner">
+    <view class="banner-content">
+      <text class="banner-title">让闲置成为远方的礼物</text>
+      <text class="banner-desc">毕业生捐赠物资 · 跨省送达 · 全程溯源</text>
+      <view class="banner-stats">
+        <view class="banner-stat">
+          <text class="stat-num">{{totalWeight}}kg</text>
+          <text class="stat-label">累计捐赠</text>
+        </view>
+        <view class="banner-stat">
+          <text class="stat-num">{{helpSchools}}所</text>
+          <text class="stat-label">帮扶学校</text>
+        </view>
+        <view class="banner-stat">
+          <text class="stat-num">{{helpStudents}}人</text>
+          <text class="stat-label">受助学生</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 捐赠入口 -->
+  <view class="donate-action card">
+    <view class="action-left">
+      <text class="action-title">我要捐赠物资</text>
+      <text class="action-desc">3步完成捐赠，领取电子证书</text>
+    </view>
+    <view class="btn-accent" bindtap="goDonateForm">立即捐赠</view>
+  </view>
+
+  <!-- 物资类型选择 -->
+  <view class="section">
+    <text class="section-title">可捐赠物资类型</text>
+    <view class="type-grid">
+      <view class="type-item" wx:for="{{itemTypes}}" wx:key="key" bindtap="goDonateFormWithType" data-type="{{item.key}}">
+        <view class="type-icon" style="background:{{item.bgColor}}">{{item.emoji}}</view>
+        <text class="type-text">{{item.text}}</text>
+        <text class="type-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收纳点信息 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">线下收纳点</text>
+      <text class="section-more" bindtap="viewAllPoints">查看全部 ></text>
+    </view>
+    <view class="point-list">
+      <view class="point-item card" wx:for="{{points}}" wx:key="_id">
+        <view class="point-info">
+          <text class="point-name">{{item.name}}</text>
+          <text class="point-addr">📍{{item.address}}</text>
+          <text class="point-time">⏰{{item.openTime}}</text>
+        </view>
+        <view class="point-status">
+          <text class="tag {{item.status === 'active' ? 'tag-primary' : 'tag-default'}}">
+            {{item.status === 'active' ? '可收纳' : (item.status === 'full' ? '已满' : '已关闭')}}
+          </text>
+          <text class="point-load">已收纳 {{item.currentLoad}}/{{item.capacity}}kg</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 捐赠流程说明 -->
+  <view class="section">
+    <text class="section-title">捐赠流程</text>
+    <view class="flow-steps">
+      <view class="flow-step">
+        <view class="step-num">1</view>
+        <text class="step-text">提交捐赠申请</text>
+      </view>
+      <view class="flow-arrow">→</view>
+      <view class="flow-step">
+        <view class="step-num">2</view>
+        <text class="step-text">送达收纳点</text>
+      </view>
+      <view class="flow-arrow">→</view>
+      <view class="flow-step">
+        <view class="step-num">3</view>
+        <text class="step-text">领取证书</text>
+      </view>
+      <view class="flow-arrow">→</view>
+      <view class="flow-step">
+        <view class="step-num">4</view>
+        <text class="step-text">物流溯源</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的捐赠入口 -->
+  <view class="my-donate card" bindtap="goMyDonations">
+    <text class="my-donate-text">我的捐赠记录</text>
+    <text class="my-donate-arrow">></text>
+  </view>
+</view>

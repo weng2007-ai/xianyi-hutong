@@ -1,0 +1,69 @@
+<!--pages/profile-messages/profile-messages.wxml - 消息通知-->
+<view class="messages-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="top-left">
+      <text class="unread-tip" wx:if="{{unreadCount > 0}}">{{unreadCount}}条未读消息</text>
+      <text class="unread-tip" wx:else>暂无未读消息</text>
+    </view>
+    <view class="top-right">
+      <text class="top-action" bindtap="onMarkAllRead">全部已读</text>
+      <text class="top-action-divider">|</text>
+      <text class="top-action" bindtap="onClearRead">清空已读</text>
+    </view>
+  </view>
+
+  <!-- 类型筛选Tab -->
+  <scroll-view scroll-x class="type-tabs">
+    <view
+      wx:for="{{typeTabs}}"
+      wx:key="key"
+      class="type-item {{currentType === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTypeTap"
+    >{{item.text}}</view>
+  </scroll-view>
+
+  <!-- 消息列表 -->
+  <view class="message-list" wx:if="{{messageList.length > 0}}">
+    <view
+      class="message-item {{item.read ? 'read' : 'unread'}}"
+      wx:for="{{messageList}}"
+      wx:key="_id"
+      data-index="{{index}}"
+      bindtap="onMessageTap"
+    >
+      <!-- 未读红点 -->
+      <view class="unread-dot" wx:if="{{!item.read}}"></view>
+
+      <!-- 消息图标 -->
+      <view class="msg-icon {{item.typeClass}}">{{item.icon}}</view>
+
+      <!-- 消息内容 -->
+      <view class="msg-content">
+        <view class="msg-header">
+          <text class="msg-title">{{item.title}}</text>
+          <text class="msg-type-tag {{item.typeClass}}">{{item.typeText}}</text>
+        </view>
+        <text class="msg-text">{{item.content}}</text>
+        <view class="msg-footer">
+          <text class="msg-time">{{item.timeDesc}}</text>
+          <text class="msg-arrow">查看详情 ></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">📭</text>
+    <text class="empty-text">暂无消息通知</text>
+  </view>
+
+  <!-- 底部AI客服入口 -->
+  <view class="bottom-ai" bindtap="goChat">
+    <text class="ai-icon">🤖</text>
+    <text class="ai-text">有问题？问问AI客服</text>
+    <text class="ai-arrow">></text>
+  </view>
+</view>

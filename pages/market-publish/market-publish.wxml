@@ -1,0 +1,134 @@
+<!--pages/market-publish/market-publish.wxml-->
+<view class="publish-page">
+  <!-- 步骤指示器 -->
+  <view class="steps-bar">
+    <view class="step {{currentStep >= 1 ? 'active' : ''}}">
+      <view class="step-dot">1</view>
+      <text class="step-label">上传图片</text>
+    </view>
+    <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 2 ? 'active' : ''}}">
+      <view class="step-dot">2</view>
+      <text class="step-label">填写信息</text>
+    </view>
+    <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 3 ? 'active' : ''}}">
+      <view class="step-dot">3</view>
+      <text class="step-label">AI估价</text>
+    </view>
+  </view>
+
+  <!-- 第1步：上传图片 -->
+  <view class="step-content" wx:if="{{currentStep === 1}}">
+    <view class="card">
+      <view class="form-title">上传商品图片</view>
+      <view class="form-tip">最多9张，第一张为封面图，建议实拍</view>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="image-delete" catchtap="onDeleteImage" data-index="{{index}}">✕</view>
+        </view>
+        <view class="image-add" wx:if="{{images.length < 9}}" bindtap="onChooseImage">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+    <view class="step-actions">
+      <view class="btn-primary {{images.length === 0 ? 'btn-disabled' : ''}}" bindtap="nextStep">下一步</view>
+    </view>
+  </view>
+
+  <!-- 第2步：填写信息 -->
+  <view class="step-content" wx:if="{{currentStep === 2}}">
+    <view class="card">
+      <view class="form-title">商品信息</view>
+
+      <view class="form-item">
+        <text class="form-label">标题<text class="required">*</text></text>
+        <input class="form-input" placeholder="如：九成新床垫 毕业转让" maxlength="30" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">分类<text class="required">*</text></text>
+        <view class="category-grid">
+          <view class="category-pill {{category === item.key ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" bindtap="onCategoryTap" data-cat="{{item.key}}">
+            {{item.emoji}} {{item.text}}
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">新旧程度<text class="required">*</text></text>
+        <view class="condition-row">
+          <view class="condition-pill {{condition === item.key ? 'active' : ''}}" wx:for="{{conditions}}" wx:key="key" bindtap="onConditionTap" data-cond="{{item.key}}">
+            {{item.text}}
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">描述<text class="required">*</text></text>
+        <textarea class="form-textarea" placeholder="描述商品详情，如使用时长、有无瑕疵等" maxlength="200" value="{{description}}" bindinput="onDescInput" />
+        <text class="char-count">{{description.length}}/200</text>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">自提地点<text class="required">*</text></text>
+        <picker mode="selector" range="{{locationOptions}}" value="{{locationIndex}}" bindchange="onLocationChange">
+          <view class="picker-box">{{locationOptions[locationIndex]}} ></view>
+        </picker>
+      </view>
+    </view>
+    <view class="step-actions">
+      <view class="btn-outline" bindtap="prevStep">上一步</view>
+      <view class="btn-primary {{(!title || !category || !condition || !description) ? 'btn-disabled' : ''}}" bindtap="nextStep">下一步</view>
+    </view>
+  </view>
+
+  <!-- 第3步：AI估价 -->
+  <view class="step-content" wx:if="{{currentStep === 3}}">
+    <view class="card ai-card" wx:if="{{!estimating && suggestPrice}}">
+      <view class="ai-title">🤖 AI智能估价结果</view>
+      <view class="ai-price-box">
+        <text class="ai-price-label">建议售价</text>
+        <text class="ai-price">¥{{suggestPrice}}</text>
+      </view>
+      <view class="ai-analysis">
+        <text class="analysis-title">估价依据：</text>
+        <text class="analysis-text">{{analysisText}}</text>
+      </view>
+      <view class="ai-tip">💡 您可参考建议价定价，也可自行调整</view>
+    </view>
+
+    <!-- 估价加载中 -->
+    <view class="card ai-card" wx:if="{{estimating}}">
+      <view class="estimating">
+        <view class="thinking-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <text class="estimating-text">AI正在检索校园历史成交价...</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{!estimating && suggestPrice}}">
+      <view class="form-title">设置售价</view>
+      <view class="price-input-box">
+        <text class="price-symbol">¥</text>
+        <input class="price-input" type="digit" value="{{finalPrice}}" bindinput="onFinalPriceInput" />
+      </view>
+      <view class="quick-price">
+        <view class="quick-price-item" bindtap="onQuickPrice" data-price="{{suggestPrice}}">建议价 ¥{{suggestPrice}}</view>
+        <view class="quick-price-item" bindtap="onQuickPrice" data-price="{{lowPrice}}">底价 ¥{{lowPrice}}</view>
+        <view class="quick-price-item" bindtap="onQuickPrice" data-price="{{highPrice}}">最高价 ¥{{highPrice}}</view>
+      </view>
+    </view>
+
+    <view class="step-actions" wx:if="{{!estimating}}">
+      <view class="btn-outline" bindtap="prevStep">上一步</view>
+      <view class="btn-primary {{!finalPrice ? 'btn-disabled' : ''}}" bindtap="onPublish">确认发布</view>
+    </view>
+  </view>
+</view>

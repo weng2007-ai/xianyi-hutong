@@ -1,0 +1,314 @@
+/* pages/chat/chat.wxss - AI客服对话页专属样式 */
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #FAFAF7;
+}
+
+/* ========== 顶部能力提示 ========== */
+.ability-bar {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.ability-item {
+  display: flex;
+  align-items: center;
+}
+
+.ability-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.ability-text {
+  font-size: 22rpx;
+  color: #8C8C8C;
+}
+
+/* ========== 消息列表 ========== */
+.msg-list {
+  flex: 1;
+  padding: 24rpx;
+  overflow-y: auto;
+}
+
+.msg-item {
+  display: flex;
+  margin-bottom: 24rpx;
+  align-items: flex-start;
+}
+
+.msg-user {
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.msg-avatar-ai {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+}
+
+.msg-avatar-user {
+  background: #F0F9EB;
+}
+
+.msg-bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin: 0 16rpx;
+}
+
+.msg-bubble-ai {
+  background: #FFFFFF;
+  border-top-left-radius: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.msg-bubble-user {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: #FFFFFF;
+  border-top-right-radius: 4rpx;
+}
+
+.msg-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  display: block;
+}
+
+.msg-image {
+  width: 320rpx;
+  border-radius: 8rpx;
+}
+
+/* ========== 快捷建议 ========== */
+.msg-suggestions {
+  margin-top: 16rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.suggestion-item {
+  background: #F0F9EB;
+  color: #52C41A;
+  font-size: 24rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+/* ========== 思维链展示 ========== */
+.cot-display {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #52C41A;
+}
+
+.cot-title {
+  font-size: 24rpx;
+  color: #52C41A;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.cot-step {
+  display: flex;
+  font-size: 22rpx;
+  color: #595959;
+  margin-top: 4rpx;
+}
+
+.cot-step-num {
+  margin-right: 8rpx;
+  color: #52C41A;
+}
+
+/* ========== 输入中提示 ========== */
+.thinking-dots {
+  display: flex;
+  gap: 8rpx;
+  padding: 8rpx 0;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #BFBFBF;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+/* ========== 底部输入区 ========== */
+.input-area {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.input-tools {
+  display: flex;
+  gap: 16rpx;
+}
+
+.tool-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+.input-box {
+  flex: 1;
+  background: #F5F5F5;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  margin: 0 16rpx;
+}
+
+.input-field {
+  height: 72rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  padding: 12rpx 28rpx;
+  background: #F5F5F5;
+  color: #8C8C8C;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+}
+
+.send-btn-active {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: #FFFFFF;
+}
+
+/* ========== 工具调用标记（Function Calling 可视化） ========== */
+.tool-called {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed #E8E8E8;
+}
+
+.tool-title {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-bottom: 8rpx;
+}
+
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tool-tag {
+  background: #FFF7E6;
+  border: 1rpx solid #FFD591;
+  border-radius: 6rpx;
+  padding: 4rpx 12rpx;
+}
+
+.tool-name {
+  font-size: 22rpx;
+  color: #D46B08;
+}
+
+/* ========== RAG 知识来源标记 ========== */
+.rag-source {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.rag-badge {
+  background: #E6FFFB;
+  border: 1rpx solid #87E8DE;
+  color: #08979C;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.rag-sources {
+  font-size: 20rpx;
+  color: #8C8C8C;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ========== 兜底回复标记 ========== */
+.fallback-badge {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #FA8C16;
+  background: #FFF7E6;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  display: inline-block;
+}
+
+/* ========== 思维链折叠 ========== */
+.cot-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cot-arrow {
+  font-size: 24rpx;
+  color: #52C41A;
+}
+
+.cot-steps {
+  margin-top: 12rpx;
+}
+
+/* ========== 录音中按钮状态 ========== */
+.tool-btn.recording {
+  background: #FFF1F0;
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}

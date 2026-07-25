@@ -1,0 +1,290 @@
+/* pages/profile-wallet/profile-wallet.wxss */
+
+.wallet-page {
+  padding: 24rpx;
+  padding-bottom: 80rpx;
+}
+
+/* ========== 钱包卡片 ========== */
+.wallet-card {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(82, 196, 26, 0.25);
+}
+
+.wallet-balance {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24rpx;
+}
+
+.balance-label {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+.balance-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 8rpx;
+}
+
+.balance-symbol {
+  font-size: 30rpx;
+  color: #FFFFFF;
+  margin-right: 8rpx;
+}
+
+.balance-amount {
+  font-size: 64rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.withdraw-btn {
+  position: absolute;
+  right: 40rpx;
+  top: 48rpx;
+  background: #FFFFFF;
+  color: #52C41A;
+  padding: 14rpx 36rpx;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.wallet-card {
+  position: relative;
+}
+
+.wallet-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.wstat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.wstat-num {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.wstat-num.accent {
+  color: #FFE7CC;
+}
+
+.wstat-label {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  opacity: 0.85;
+  margin-top: 6rpx;
+}
+
+.wstat-divider {
+  width: 1rpx;
+  height: 50rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== 公益提示 ========== */
+.fee-tip {
+  display: flex;
+  align-items: center;
+  background: #FFF7E6;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #8C6510;
+  line-height: 1.5;
+}
+
+.tip-arrow {
+  font-size: 24rpx;
+  color: #FF9F40;
+  margin-left: 8rpx;
+}
+
+/* ========== 类型Tab ========== */
+.type-tabs {
+  white-space: nowrap;
+  padding: 8rpx 0 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.type-item {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin-right: 16rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #595959;
+}
+
+.type-item.active {
+  background: #F0F9EB;
+  color: #52C41A;
+  font-weight: 500;
+}
+
+/* ========== 流水列表 ========== */
+.flow-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.flow-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.flow-item:last-child {
+  border-bottom: none;
+}
+
+.flow-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #FAFAF7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.flow-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-title {
+  font-size: 28rpx;
+  color: #262626;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flow-desc {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+}
+
+.flow-time {
+  font-size: 22rpx;
+  color: #BFBFBF;
+  margin-top: 4rpx;
+}
+
+.flow-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6rpx;
+}
+
+.flow-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.flow-amount.income {
+  color: #52C41A;
+}
+
+.flow-amount.expense {
+  color: #FF4D4F;
+}
+
+.flow-amount.fee {
+  color: #FF9F40;
+}
+
+.flow-amount.donate {
+  color: #FF9F40;
+}
+
+.flow-type-tag {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.flow-type-tag.income {
+  background: #F0F9EB;
+  color: #52C41A;
+}
+
+.flow-type-tag.expense {
+  background: #FFF1F0;
+  color: #FF4D4F;
+}
+
+.flow-type-tag.fee {
+  background: #FFF7E6;
+  color: #FF9F40;
+}
+
+.flow-type-tag.donate {
+  background: #FFF7E6;
+  color: #FF9F40;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-emoji {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #8C8C8C;
+}
+
+/* ========== 加载更多 ========== */
+.load-more {
+  text-align: center;
+  padding: 24rpx;
+  font-size: 24rpx;
+  color: #BFBFBF;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "walletFn",
+  "version": "1.0.0",
+  "description": "钱包与资金流水云函数：余额、流水、提现",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

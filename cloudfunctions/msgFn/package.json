@@ -1,0 +1,9 @@
+{
+  "name": "msgFn",
+  "version": "1.0.0",
+  "description": "消息通知云函数：列表、未读数、已读、清空",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

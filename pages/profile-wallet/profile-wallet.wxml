@@ -1,0 +1,79 @@
+<!--pages/profile-wallet/profile-wallet.wxml - 收支明细-->
+<view class="wallet-page">
+  <!-- 钱包概览卡片 -->
+  <view class="wallet-card">
+    <view class="wallet-balance">
+      <text class="balance-label">可用余额(元)</text>
+      <view class="balance-row">
+        <text class="balance-symbol">¥</text>
+        <text class="balance-amount">{{walletInfo.balance}}</text>
+      </view>
+    </view>
+    <view class="withdraw-btn" bindtap="onWithdraw">提现</view>
+
+    <view class="wallet-stats">
+      <view class="wstat">
+        <text class="wstat-num">+¥{{walletInfo.totalIncome}}</text>
+        <text class="wstat-label">累计收入</text>
+      </view>
+      <view class="wstat-divider"></view>
+      <view class="wstat">
+        <text class="wstat-num">-¥{{walletInfo.totalExpense}}</text>
+        <text class="wstat-label">累计支出</text>
+      </view>
+      <view class="wstat-divider"></view>
+      <view class="wstat" bindtap="onViewFeeDetail">
+        <text class="wstat-num accent">¥{{walletInfo.feeDonated}}</text>
+        <text class="wstat-label">公益贡献></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公益提示 -->
+  <view class="fee-tip" bindtap="onViewFeeDetail">
+    <text class="tip-icon">🌱</text>
+    <text class="tip-text">每笔交易5%手续费已专款用于公益物流，您累计贡献¥{{walletInfo.feeDonated}}</text>
+    <text class="tip-arrow">></text>
+  </view>
+
+  <!-- 类型筛选 -->
+  <scroll-view scroll-x class="type-tabs">
+    <view
+      wx:for="{{typeTabs}}"
+      wx:key="key"
+      class="type-item {{currentType === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTypeTap"
+    >{{item.text}}</view>
+  </scroll-view>
+
+  <!-- 流水列表 -->
+  <view class="flow-list" wx:if="{{flowList.length > 0}}">
+    <view class="flow-item" wx:for="{{flowList}}" wx:key="_id">
+      <view class="flow-icon">{{item.icon}}</view>
+      <view class="flow-info">
+        <view class="flow-title">{{item.title}}</view>
+        <view class="flow-desc">{{item.desc}}</view>
+        <view class="flow-time">{{item.time}}</view>
+      </view>
+      <view class="flow-right">
+        <text class="flow-amount {{item.typeClass}}">{{item.direction}}¥{{item.amount}}</text>
+        <text class="flow-type-tag {{item.typeClass}}">{{item.typeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">💸</text>
+    <text class="empty-text">暂无收支记录</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{flowList.length > 0 && hasMore}}">
+    <text>加载中...</text>
+  </view>
+  <view class="load-more" wx:if="{{flowList.length > 0 && !hasMore}}">
+    <text>没有更多了</text>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<!--pages/market/market.wxml-->
+<view class="market-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <input class="search-field" placeholder="搜索闲置物品" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="onSearch" />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearKeyword">✕</text>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="category-bar" scroll-x>
+    <view class="category-item {{currentCategory === '' ? 'active' : ''}}" bindtap="onCategoryTap" data-cat="">全部</view>
+    <view class="category-item {{currentCategory === item.key ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" bindtap="onCategoryTap" data-cat="{{item.key}}">
+      {{item.emoji}} {{item.text}}
+    </view>
+  </scroll-view>
+
+  <!-- 排序栏 -->
+  <view class="sort-bar">
+    <view class="sort-item {{currentSort === 'latest' ? 'active' : ''}}" bindtap="onSortTap" data-sort="latest">最新</view>
+    <view class="sort-item {{currentSort === 'price_asc' ? 'active' : ''}}" bindtap="onSortTap" data-sort="price_asc">价格↑</view>
+    <view class="sort-item {{currentSort === 'price_desc' ? 'active' : ''}}" bindtap="onSortTap" data-sort="price_desc">价格↓</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <view class="product-item" wx:for="{{productList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="product-img" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
+      <view class="product-info">
+        <text class="product-title">{{item.title}}</text>
+        <view class="product-meta">
+          <text class="tag tag-primary">{{item.categoryText}}</text>
+          <text class="tag tag-default">{{item.conditionText}}</text>
+        </view>
+        <view class="product-bottom">
+          <text class="price"><text class="price-symbol">¥</text><text class="price-integer">{{item.price}}</text></text>
+          <text class="product-location">📍{{item.location}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{productList.length === 0 && !loading}}">
+    <text class="empty-state-text">暂时没有找到相关闲置物品～</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{noMore && productList.length > 0}}">没有更多了</view>
+
+  <!-- 发布按钮（悬浮） -->
+  <view class="fab-btn" bindtap="goPublish">＋发布</view>
+</view>

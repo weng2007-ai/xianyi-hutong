@@ -1,0 +1,177 @@
+/* pages/profile/profile.wxss - 个人中心专属样式 */
+
+.profile-page {
+  padding: 0 24rpx 40rpx;
+}
+
+/* ========== 用户信息卡 ========== */
+.user-card {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.user-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  border-radius: 0 0 32rpx 32rpx;
+}
+
+.user-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 60rpx 24rpx 24rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.user-avatar.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  color: #8C8C8C;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  display: block;
+}
+
+.user-meta {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.login-tip {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  display: block;
+}
+
+.login-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.user-credit {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  padding: 12rpx 20rpx;
+  text-align: center;
+}
+
+.credit-score {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: block;
+}
+
+.credit-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+}
+
+/* ========== 数据统计卡 ========== */
+.data-card {
+  display: flex;
+  justify-content: space-around;
+}
+
+.data-item {
+  text-align: center;
+}
+
+.data-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #52C41A;
+  display: block;
+}
+
+.data-label {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+/* ========== 菜单 ========== */
+.menu-section {
+  margin-bottom: 24rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  width: 48rpx;
+  text-align: center;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #262626;
+}
+
+.menu-tag {
+  margin-right: 12rpx;
+}
+
+.menu-badge {
+  background: #FF4D4F;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  padding: 0 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+}
+
+.menu-arrow {
+  color: #BFBFBF;
+  font-size: 32rpx;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "traceFn",
+  "version": "1.0.0",
+  "description": "溯源大屏云函数：资金流、物资流、帮扶地区地图",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

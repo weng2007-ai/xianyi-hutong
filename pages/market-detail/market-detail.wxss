@@ -1,0 +1,321 @@
+/* pages/market-detail/market-detail.wxss - 商品详情页样式 */
+
+.detail-page {
+  padding-bottom: 140rpx;
+}
+
+/* ========== 图片轮播 ========== */
+.img-swiper {
+  width: 100%;
+  height: 600rpx;
+}
+
+.img-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 200rpx;
+}
+
+/* ========== 价格卡 ========== */
+.price-card {
+  background: #FFFFFF;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.price-card .price .price-integer {
+  font-size: 56rpx;
+}
+
+.suggest-price {
+  font-size: 22rpx;
+  color: #FF9F40;
+  background: #FFF7E6;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.product-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  display: block;
+}
+
+.product-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+/* ========== 卖家卡 ========== */
+.seller-card {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx 16rpx;
+  padding: 24rpx;
+}
+
+.seller-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-right: 20rpx;
+}
+
+.seller-info {
+  flex: 1;
+}
+
+.seller-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.seller-credit {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.seller-contact {
+  background: #F0F9EB;
+  color: #52C41A;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+}
+
+/* ========== 描述卡 ========== */
+.desc-card {
+  margin: 0 24rpx 16rpx;
+}
+
+.desc-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.desc-content {
+  font-size: 28rpx;
+  color: #595959;
+  line-height: 1.7;
+  display: block;
+}
+
+.desc-meta {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* ========== 手续费说明 ========== */
+.fee-card {
+  margin: 0 24rpx 16rpx;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFFFFF 100%);
+}
+
+.fee-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FF9F40;
+  margin-bottom: 8rpx;
+}
+
+.fee-text {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  line-height: 1.6;
+}
+
+/* ========== 底部操作栏 ========== */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.action-icon {
+  text-align: center;
+  margin-right: 32rpx;
+}
+
+.action-icon-emoji {
+  font-size: 36rpx;
+  display: block;
+}
+
+.action-icon-text {
+  font-size: 20rpx;
+  color: #8C8C8C;
+}
+
+.buy-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 30rpx;
+}
+
+/* ========== 下单弹窗 ========== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  width: 100%;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.modal-product {
+  display: flex;
+  background: #FAFAF7;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.modal-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  margin-right: 16rpx;
+}
+
+.modal-product-info {
+  flex: 1;
+}
+
+.modal-product-title {
+  font-size: 26rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-item-column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.modal-item:last-of-type {
+  border-bottom: none;
+}
+
+.modal-label {
+  font-size: 28rpx;
+  color: #595959;
+}
+
+.modal-value {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #52C41A;
+}
+
+.modal-input {
+  width: 100%;
+  height: 72rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 32rpx;
+}
+
+.modal-cancel {
+  flex: 1;
+  height: 88rpx;
+  line-height: 84rpx;
+  text-align: center;
+}
+
+.modal-confirm {
+  flex: 2;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+/* ========== 加载与空状态 ========== */
+.loading-page {
+  padding: 200rpx 0;
+  text-align: center;
+  color: #8C8C8C;
+}

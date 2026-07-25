@@ -1,0 +1,9 @@
+{
+  "name": "agentFn",
+  "version": "1.0.0",
+  "description": "AI智能体云函数：RAG检索+Function Calling+CoT思维链+多模态+智能估价",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

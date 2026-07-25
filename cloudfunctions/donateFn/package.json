@@ -1,0 +1,9 @@
+{
+  "name": "donateFn",
+  "version": "1.0.0",
+  "description": "捐赠与物资溯源云函数：捐赠提交、状态流转、证书颁发",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

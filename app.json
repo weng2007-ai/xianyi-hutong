@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/market/market",
+    "pages/donate/donate",
+    "pages/trace/trace",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/chat/chat",
+    "pages/market-detail/market-detail",
+    "pages/market-publish/market-publish",
+    "pages/donate-form/donate-form",
+    "pages/profile-orders/profile-orders",
+    "pages/profile-products/profile-products",
+    "pages/profile-donations/profile-donations",
+    "pages/profile-wallet/profile-wallet",
+    "pages/profile-messages/profile-messages"
+  ],
+  "window": {
+    "backgroundColor": "#FAFAF7",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "闲益互通",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "default",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8C8C8C",
+    "selectedColor": "#52C41A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/market/market",
+        "text": "市集"
+      },
+      {
+        "pagePath": "pages/donate/donate",
+        "text": "公益"
+      },
+      {
+        "pagePath": "pages/trace/trace",
+        "text": "溯源"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于显示公益物资帮扶地区地图"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

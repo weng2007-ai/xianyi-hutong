@@ -1,0 +1,280 @@
+/* pages/trace/trace.wxss - 溯源大屏专属样式 */
+
+.trace-page {
+  padding-bottom: 40rpx;
+}
+
+/* ========== Tab切换 ========== */
+.trace-tabs {
+  display: flex;
+  background: #FFFFFF;
+  margin: 24rpx;
+  border-radius: 16rpx;
+  padding: 8rpx;
+}
+
+.trace-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  color: #595959;
+  border-radius: 12rpx;
+}
+
+.trace-tab.active {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* ========== 资金总览 ========== */
+.fund-summary {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.fund-item {
+  flex: 1;
+  text-align: center;
+}
+
+.fund-label {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  display: block;
+}
+
+.fund-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.fund-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #F0F0F0;
+}
+
+/* ========== Section通用 ========== */
+.section {
+  margin: 0 24rpx 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* ========== 资金流水列表 ========== */
+.flow-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.flow-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.flow-item:last-child {
+  border-bottom: none;
+}
+
+.flow-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.flow-icon-in {
+  background: #F0F9EB;
+  color: #52C41A;
+}
+
+.flow-icon-out {
+  background: #FFF1F0;
+  color: #FF4D4F;
+}
+
+.flow-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-desc {
+  font-size: 28rpx;
+  display: block;
+}
+
+.flow-time {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.flow-right {
+  text-align: right;
+}
+
+.flow-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.flow-balance {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+/* ========== 地图区域 ========== */
+.map-section {
+  margin: 0 24rpx 24rpx;
+}
+
+.trace-map {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 16rpx;
+}
+
+.map-legend {
+  display: flex;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.legend-dot-orange {
+  background: #FF9F40;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+/* ========== 批次卡片 ========== */
+.batch-card {
+  margin-bottom: 20rpx;
+}
+
+.batch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.batch-no {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.batch-dest, .batch-weight {
+  font-size: 24rpx;
+  color: #595959;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* ========== 节点进度条 ========== */
+.batch-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 0 8rpx;
+}
+
+.progress-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.progress-node::before {
+  content: '';
+  position: absolute;
+  top: 12rpx;
+  left: -50%;
+  width: 100%;
+  height: 4rpx;
+  background: #E8E8E8;
+}
+
+.progress-node:first-child::before {
+  display: none;
+}
+
+.progress-node.active::before {
+  background: #52C41A;
+}
+
+.node-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #E8E8E8;
+  margin-bottom: 8rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-node.active .node-dot {
+  background: #52C41A;
+}
+
+.node-text {
+  font-size: 20rpx;
+  color: #8C8C8C;
+  text-align: center;
+}
+
+.progress-node.active .node-text {
+  color: #52C41A;
+  font-weight: 500;
+}

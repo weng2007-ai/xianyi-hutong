@@ -1,0 +1,9 @@
+{
+  "name": "userFn",
+  "version": "1.0.0",
+  "description": "用户云函数：登录注册、信息管理、统计",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

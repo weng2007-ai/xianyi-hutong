@@ -1,0 +1,271 @@
+/**
+ * ============================================================
+ * 闲益互通 - 全局样式表
+ * 设计规范：浅绿+暖白主色调，公益板块柔和橙色点缀
+ * ============================================================
+ */
+
+/* ========== 主题色彩变量（WXSS不支持变量，此处为注释说明，供全局引用参考）==========
+ * 主色（校园清新绿）       $primary:   #52C41A
+ * 主色浅                   $primary-light: #ABE38A
+ * 主色更浅（背景）         $primary-bg: #F0F9EB
+ * 公益点缀色（柔和橙）     $accent:    #FF9F40
+ * 公益点缀浅               $accent-light: #FFE7CC
+ * 暖白背景                 $bg:        #FAFAF7
+ * 卡片背景                 $card-bg:   #FFFFFF
+ * 主文字                   $text-1:    #262626
+ * 次文字                   $text-2:    #595959
+ * 辅助文字                 $text-3:    #8C8C8C
+ * 边框                     $border:    #E8E8E8
+ * 分割线                   $divider:   #F0F0F0
+ * 危险色                   $danger:    #FF4D4F
+ * 成功色                   $success:   #52C41A
+ * 警告色                   $warning:   #FAAD14
+ * ============================================================ */
+
+/* ========== 全局重置 ========== */
+page {
+  /* 背景色：暖白 */
+  background-color: #FAFAF7;
+  /* 主文字颜色 */
+  color: #262626;
+  /* 字体 */
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  /* 字号 */
+  font-size: 28rpx;
+  /* 行高 */
+  line-height: 1.6;
+}
+
+view, text, image, navigator, scroll-view, swiper, swiper-item {
+  box-sizing: border-box;
+}
+
+/* ========== 通用容器 ========== */
+.container {
+  padding: 24rpx;
+}
+
+/* 卡片容器：白底圆角带阴影 */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* ========== 文字相关 ========== */
+.title-lg {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #262626;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #262626;
+}
+
+.text-primary {
+  color: #52C41A;
+}
+
+.text-accent {
+  color: #FF9F40;
+}
+
+.text-muted {
+  color: #8C8C8C;
+}
+
+.text-danger {
+  color: #FF4D4F;
+}
+
+/* ========== 按钮组件 ========== */
+
+/* 主按钮：绿色实心 */
+.btn-primary {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 公益按钮：橙色实心 */
+.btn-accent {
+  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  display: inline-block;
+}
+
+.btn-accent::after {
+  border: none;
+}
+
+/* 次按钮：白底绿边 */
+.btn-outline {
+  background: #FFFFFF;
+  color: #52C41A;
+  border: 2rpx solid #52C41A;
+  border-radius: 48rpx;
+  padding: 18rpx 46rpx;
+  font-size: 30rpx;
+  text-align: center;
+  display: inline-block;
+}
+
+.btn-outline::after {
+  border: none;
+}
+
+/* 禁用状态 */
+.btn-disabled {
+  background: #F5F5F5 !important;
+  color: #BFBFBF !important;
+  border: none !important;
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.tag-primary {
+  background: #F0F9EB;
+  color: #52C41A;
+}
+
+.tag-accent {
+  background: #FFF7E6;
+  color: #FF9F40;
+}
+
+.tag-default {
+  background: #F5F5F5;
+  color: #8C8C8C;
+}
+
+/* 价格标签 */
+.price {
+  color: #FF4D4F;
+  font-weight: 600;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+}
+
+.price-integer {
+  font-size: 36rpx;
+}
+
+/* ========== 布局工具类 ========== */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ========== 间距工具类 ========== */
+.mt-8 { margin-top: 8rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+.mb-8 { margin-bottom: 8rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+.mb-32 { margin-bottom: 32rpx; }
+.ml-8 { margin-left: 8rpx; }
+.ml-16 { margin-left: 16rpx; }
+.mr-8 { margin-right: 8rpx; }
+.mr-16 { margin-right: 16rpx; }
+.p-16 { padding: 16rpx; }
+.p-24 { padding: 24rpx; }
+
+/* ========== 分割线 ========== */
+.divider {
+  height: 1rpx;
+  background: #F0F0F0;
+  margin: 24rpx 0;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-state-image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.empty-state-text {
+  color: #8C8C8C;
+  font-size: 28rpx;
+}
+
+/* ========== 安全区域适配 ========== */
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

@@ -1,0 +1,372 @@
+/* pages/donate-form/donate-form.wxss - 捐赠表单页样式 */
+
+.donate-form-page {
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ========== 步骤指示器（复用publish样式）========== */
+.steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 24rpx 32rpx;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #E8E8E8;
+  color: #8C8C8C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.step.active .step-dot {
+  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  color: #FFFFFF;
+}
+
+.step-label {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 8rpx;
+}
+
+.step.active .step-label {
+  color: #FF9F40;
+  font-weight: 500;
+}
+
+.step-line {
+  width: 80rpx;
+  height: 4rpx;
+  background: #E8E8E8;
+  margin: 0 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.step-line.active {
+  background: #FF9F40;
+}
+
+.step-content {
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(20rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ========== 表单通用 ========== */
+.form-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.form-tip {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  margin-bottom: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #595959;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.required {
+  color: #FF4D4F;
+}
+
+.form-input {
+  height: 88rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 160rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-tip-text {
+  font-size: 22rpx;
+  color: #FF9F40;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.picker-box {
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #FF9F40;
+}
+
+/* ========== 物资类型 ========== */
+.type-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.type-card {
+  width: 48%;
+  background: #FAFAF7;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+  border: 2rpx solid transparent;
+}
+
+.type-card.active {
+  background: #FFF7E6;
+  border-color: #FF9F40;
+}
+
+.type-emoji {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  margin: 0 auto 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.type-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  display: block;
+}
+
+.type-desc {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+/* ========== 数量选择器 ========== */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  width: 280rpx;
+}
+
+.quantity-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #FF9F40;
+}
+
+.quantity-input {
+  flex: 1;
+  height: 80rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+/* ========== 图片上传 ========== */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-item {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-delete {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+}
+
+.image-add {
+  width: 180rpx;
+  height: 180rpx;
+  background: #F5F5F5;
+  border: 2rpx dashed #D9D9D9;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #BFBFBF;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 8rpx;
+}
+
+/* ========== 收纳点 ========== */
+.point-list {
+  margin-top: 16rpx;
+}
+
+.point-card {
+  background: #FAFAF7;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.point-card.active {
+  background: #FFF7E6;
+  border-color: #FF9F40;
+}
+
+.point-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.point-name {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.point-addr {
+  font-size: 24rpx;
+  color: #595959;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.point-time {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.point-load-bar {
+  height: 8rpx;
+  background: #F0F0F0;
+  border-radius: 4rpx;
+  margin-top: 12rpx;
+  overflow: hidden;
+}
+
+.point-load-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9F40, #FFB266);
+  border-radius: 4rpx;
+}
+
+.point-load-text {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* ========== 捐赠须知 ========== */
+.notice-card {
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFFFFF 100%);
+}
+
+.notice-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FF9F40;
+  margin-bottom: 12rpx;
+}
+
+.notice-item {
+  font-size: 24rpx;
+  color: #595959;
+  line-height: 1.8;
+  display: block;
+}
+
+/* ========== 步骤操作按钮 ========== */
+.step-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 32rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 16rpx 24rpx;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.06);
+  padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.step-actions .btn-outline,
+.step-actions .btn-accent {
+  flex: 1;
+  height: 88rpx;
+  line-height: 84rpx;
+  text-align: center;
+}

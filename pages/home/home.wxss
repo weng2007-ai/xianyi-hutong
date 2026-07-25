@@ -1,0 +1,252 @@
+/* pages/home/home.wxss - 首页专属样式 */
+
+.home-page {
+  padding-bottom: 40rpx;
+}
+
+/* ========== 顶部问候区 ========== */
+.header {
+  position: relative;
+  padding: 0 24rpx 24rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 280rpx;
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  border-radius: 0 0 32rpx 32rpx;
+}
+
+.header-content {
+  position: relative;
+  padding-top: 40rpx;
+}
+
+.greeting {
+  color: #FFFFFF;
+  margin-bottom: 24rpx;
+}
+
+.greeting-text {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.greeting-sub {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+}
+
+.search-box {
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 16rpx 32rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.search-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+.search-placeholder {
+  color: #8C8C8C;
+  font-size: 26rpx;
+}
+
+/* ========== 轮播Banner ========== */
+.banner-swiper {
+  height: 200rpx;
+  margin: 0 24rpx 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.banner-item {
+  height: 100%;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 16rpx;
+}
+
+.banner-title {
+  color: #FFFFFF;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.banner-desc {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+}
+
+/* ========== 活动公告 ========== */
+.notice-bar {
+  margin: 0 24rpx 24rpx;
+  background: #FFF7E6;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.notice-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+
+.notice-swiper {
+  flex: 1;
+  height: 40rpx;
+}
+
+.notice-text {
+  font-size: 26rpx;
+  color: #8C8C8C;
+  line-height: 40rpx;
+}
+
+/* ========== 公益数据总览 ========== */
+.stats-card {
+  margin: 0 24rpx 24rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-num {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 8rpx;
+}
+
+/* ========== 快捷入口 ========== */
+.quick-entry {
+  margin: 0 24rpx 24rpx;
+  display: flex;
+  justify-content: space-around;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.quick-icon-green {
+  background: #F0F9EB;
+}
+
+.quick-icon-orange {
+  background: #FFF7E6;
+}
+
+.quick-text {
+  font-size: 24rpx;
+  color: #595959;
+}
+
+/* ========== 推荐商品 ========== */
+.section {
+  margin: 0 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #8C8C8C;
+}
+
+.recommend-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.recommend-item {
+  width: 48%;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.recommend-img {
+  height: 240rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+}
+
+.recommend-info {
+  padding: 16rpx;
+}
+
+.recommend-title {
+  font-size: 26rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recommend-info .price {
+  font-size: 32rpx;
+  margin-top: 8rpx;
+  display: block;
+}

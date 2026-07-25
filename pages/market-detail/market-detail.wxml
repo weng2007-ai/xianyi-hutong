@@ -1,0 +1,119 @@
+<!--pages/market-detail/market-detail.wxml-->
+<view class="detail-page" wx:if="{{product}}">
+  <!-- 商品图片轮播 -->
+  <swiper class="img-swiper" indicator-dots circular>
+    <swiper-item wx:for="{{product.images}}" wx:key="*this">
+      <view class="img-item" style="background:{{product.placeholderColor}}">{{product.emoji}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 价格与标题 -->
+  <view class="price-card">
+    <view class="price-row">
+      <text class="price"><text class="price-symbol">¥</text><text class="price-integer">{{product.price}}</text></text>
+      <text class="suggest-price" wx:if="{{product.suggestPrice}}">AI建议价 ¥{{product.suggestPrice}}</text>
+    </view>
+    <text class="product-title">{{product.title}}</text>
+    <view class="product-tags">
+      <text class="tag tag-primary">{{product.categoryText}}</text>
+      <text class="tag tag-default">{{product.conditionText}}</text>
+      <text class="tag tag-default">浏览{{product.viewCount}}</text>
+    </view>
+  </view>
+
+  <!-- 卖家信息 -->
+  <view class="seller-card card">
+    <view class="seller-avatar">{{product.sellerName[0] || '同'}}</view>
+    <view class="seller-info">
+      <text class="seller-name">{{product.sellerName}}</text>
+      <text class="seller-credit">信用分 {{sellerCredit}}</text>
+    </view>
+    <view class="seller-contact" bindtap="onContactSeller">联系卖家</view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="desc-card card">
+    <view class="desc-title">商品描述</view>
+    <text class="desc-content">{{product.description}}</text>
+    <view class="desc-meta">
+      <text class="meta-item">📍 自提地点：{{product.location}}</text>
+      <text class="meta-item">🕒 发布时间：{{product.createTimeText}}</text>
+    </view>
+  </view>
+
+  <!-- 手续费说明 -->
+  <view class="fee-card card">
+    <view class="fee-title">💡 手续费说明</view>
+    <text class="fee-text">本笔交易将收取手续费 ¥{{fee}}，全部用于公益物资物流运输，可在溯源大屏查看去向。</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar safe-bottom">
+    <view class="action-icon" bindtap="goChat">
+      <text class="action-icon-emoji">🤖</text>
+      <text class="action-icon-text">AI咨询</text>
+    </view>
+    <view class="action-icon" bindtap="onFavorite">
+      <text class="action-icon-emoji">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="action-icon-text">收藏</text>
+    </view>
+    <view class="btn-primary buy-btn" bindtap="onBuy">立即购买</view>
+  </view>
+</view>
+
+<!-- 下单弹窗 -->
+<view class="modal-mask" wx:if="{{showOrderModal}}" bindtap="onCloseModal">
+  <view class="modal-content" catchtap="onModalTap">
+    <view class="modal-title">确认订单</view>
+    <view class="modal-product">
+      <view class="modal-img" style="background:{{product.placeholderColor}}">{{product.emoji}}</view>
+      <view class="modal-product-info">
+        <text class="modal-product-title">{{product.title}}</text>
+        <text class="price">¥{{product.price}}</text>
+      </view>
+    </view>
+    <view class="modal-item">
+      <text class="modal-label">商品金额</text>
+      <text class="modal-value">¥{{product.price}}</text>
+    </view>
+    <view class="modal-item">
+      <text class="modal-label">公益手续费</text>
+      <text class="modal-value text-accent">¥{{fee}}</text>
+    </view>
+    <view class="modal-item">
+      <text class="modal-label">合计支付</text>
+      <text class="modal-value price">¥{{totalAmount}}</text>
+    </view>
+    <view class="modal-item modal-item-column">
+      <text class="modal-label">自提地点</text>
+      <picker mode="selector" range="{{locationOptions}}" value="{{locationIndex}}" bindchange="onLocationChange">
+        <view class="picker-value">{{locationOptions[locationIndex]}} ></view>
+      </picker>
+    </view>
+    <view class="modal-item modal-item-column">
+      <text class="modal-label">约定时间</text>
+      <picker mode="date" value="{{meetDate}}" start="{{today}}" bindchange="onDateChange">
+        <view class="picker-value">{{meetDate}} ></view>
+      </picker>
+    </view>
+    <view class="modal-item modal-item-column">
+      <text class="modal-label">备注（选填）</text>
+      <input class="modal-input" placeholder="给卖家留言" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+    <view class="modal-actions">
+      <view class="btn-outline modal-cancel" bindtap="onCloseModal">取消</view>
+      <view class="btn-primary modal-confirm" bindtap="onConfirmOrder">确认下单</view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-page" wx:if="{{!product && loading}}">
+  <text>加载中...</text>
+</view>
+
+<!-- 错误状态 -->
+<view class="empty-state" wx:if="{{!product && !loading}}">
+  <text class="empty-state-text">商品不存在或已下架</text>
+  <view class="btn-outline mt-24" bindtap="goBack">返回市集</view>
+</view>

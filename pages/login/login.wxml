@@ -1,0 +1,66 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <!-- 顶部Logo区 -->
+  <view class="logo-area">
+    <view class="logo-icon">🌱</view>
+    <text class="logo-title">闲益互通</text>
+    <text class="logo-subtitle">校园闲置流转 · 公益捐赠溯源</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="form-area card">
+    <view class="form-title">学号登录</view>
+    <view class="form-tip">仅限深圳信息职业技术学院师生使用</view>
+
+    <!-- 学号输入 -->
+    <view class="form-item">
+      <text class="form-label">学号</text>
+      <input class="form-input" type="number" placeholder="请输入您的学号" maxlength="12" value="{{studentId}}" bindinput="onStudentIdInput" />
+    </view>
+
+    <!-- 姓名输入 -->
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请输入您的姓名" maxlength="20" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 登录按钮 -->
+    <button class="btn-primary login-btn {{(loading || !studentId || !name) ? 'btn-disabled' : ''}}" bindtap="onLogin" disabled="{{loading || !studentId || !name}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+
+    <!-- 说明 -->
+    <view class="login-notice">
+      <text class="notice-text">登录即表示同意《用户协议》和《隐私政策》</text>
+      <text class="notice-tip">温馨提示：学号与姓名需匹配方可登录</text>
+    </view>
+
+    <!-- 预置测试学号（演示用，方便快速体验） -->
+    <view class="test-accounts">
+      <view class="test-title">🧪 测试账号（点击快速填充）</view>
+      <view class="test-list">
+        <view class="test-item" bindtap="onTestAccountTap" data-sid="2023000001" data-name="张三">
+          <text class="test-sid">2023000001</text>
+          <text class="test-name">张三</text>
+        </view>
+        <view class="test-item" bindtap="onTestAccountTap" data-sid="2022001001" data-name="林同学">
+          <text class="test-sid">2022001001</text>
+          <text class="test-name">林同学</text>
+        </view>
+        <view class="test-item" bindtap="onTestAccountTap" data-sid="2021002001" data-name="刘学长">
+          <text class="test-sid">2021002001</text>
+          <text class="test-name">刘学长</text>
+        </view>
+        <view class="test-item" bindtap="onTestAccountTap" data-sid="2020003001" data-name="吴毕业生">
+          <text class="test-sid">2020003001</text>
+          <text class="test-name">吴毕业生</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="login-footer">
+    <text class="footer-text">毕业季闲置流转 · 公益捐赠暖人心</text>
+  </view>
+</view>

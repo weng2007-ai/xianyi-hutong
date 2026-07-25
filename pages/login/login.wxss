@@ -1,0 +1,157 @@
+/* pages/login/login.wxss - 登录页专属样式 */
+
+.login-page {
+  min-height: 100vh;
+  padding: 0 48rpx;
+  background: linear-gradient(180deg, #F0F9EB 0%, #FAFAF7 100%);
+}
+
+/* ========== Logo区 ========== */
+.logo-area {
+  text-align: center;
+  padding: 100rpx 0 60rpx;
+}
+
+.logo-icon {
+  width: 140rpx;
+  height: 140rpx;
+  margin: 0 auto 24rpx;
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.3);
+}
+
+.logo-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #262626;
+  display: block;
+}
+
+.logo-subtitle {
+  font-size: 26rpx;
+  color: #8C8C8C;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* ========== 表单区 ========== */
+.form-area {
+  padding: 40rpx 32rpx;
+}
+
+.form-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #262626;
+}
+
+.form-tip {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  margin-top: 8rpx;
+  margin-bottom: 40rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #595959;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.form-input {
+  height: 88rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 24rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+}
+
+/* ========== 说明区 ========== */
+.login-notice {
+  margin-top: 32rpx;
+  text-align: center;
+}
+
+.notice-text {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  display: block;
+}
+
+.notice-tip {
+  font-size: 22rpx;
+  color: #BFBFBF;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* ========== 底部 ========== */
+.login-footer {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #BFBFBF;
+}
+
+/* ========== 测试账号区 ========== */
+.test-accounts {
+  margin-top: 40rpx;
+  padding-top: 32rpx;
+  border-top: 1rpx dashed #E8E8E8;
+}
+
+.test-title {
+  font-size: 24rpx;
+  color: #8C8C8C;
+  margin-bottom: 20rpx;
+}
+
+.test-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.test-item {
+  flex: 1;
+  min-width: 44%;
+  background: #F0F9EB;
+  border: 1rpx solid #D9F7BE;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.test-sid {
+  font-size: 26rpx;
+  color: #262626;
+  font-weight: 500;
+}
+
+.test-name {
+  font-size: 22rpx;
+  color: #52C41A;
+}

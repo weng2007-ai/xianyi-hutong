@@ -1,0 +1,348 @@
+/* pages/profile-donations/profile-donations.wxss */
+
+.donations-page {
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+/* ========== 汇总卡片 ========== */
+.summary-card {
+  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 159, 64, 0.25);
+}
+
+.summary-title {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+
+.summary-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  opacity: 0.85;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.summary-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.summary-btn {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.summary-btn.primary {
+  background: #FFFFFF;
+  color: #FF9F40;
+}
+
+.summary-btn.outline {
+  background: transparent;
+  color: #FFFFFF;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+}
+
+/* ========== 状态Tab ========== */
+.status-tabs {
+  white-space: nowrap;
+  padding: 16rpx 0;
+  margin-bottom: 16rpx;
+}
+
+.status-item {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin-right: 16rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #595959;
+}
+
+.status-item.active {
+  background: #FFF7E6;
+  color: #FF9F40;
+  font-weight: 500;
+}
+
+/* ========== 捐赠卡片 ========== */
+.donation-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.item-type {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #262626;
+}
+
+.donate-no {
+  font-size: 22rpx;
+  color: #8C8C8C;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+.status-emoji {
+  font-size: 26rpx;
+}
+
+.header-status.pending {
+  background: #FFF7E6;
+  color: #FAAD14;
+}
+
+.header-status.shipping {
+  background: #E6F7FF;
+  color: #1890FF;
+}
+
+.header-status.arrived {
+  background: #F0F9EB;
+  color: #52C41A;
+}
+
+.header-status.issued {
+  background: #F6FFED;
+  color: #52C41A;
+}
+
+.card-body {
+  padding: 20rpx 0;
+}
+
+.donation-desc {
+  font-size: 28rpx;
+  color: #262626;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.donation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.meta-text {
+  font-size: 24rpx;
+  color: #595959;
+}
+
+.donation-point,
+.donation-recipient {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+
+.point-icon,
+.recipient-icon {
+  font-size: 24rpx;
+}
+
+.point-text,
+.recipient-text {
+  font-size: 24rpx;
+  color: #595959;
+}
+
+/* ========== 时间线 ========== */
+.timeline-section {
+  background: #FAFAF7;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin: 16rpx 0;
+}
+
+.timeline-title {
+  font-size: 24rpx;
+  color: #595959;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline-node {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-bottom: 24rpx;
+}
+
+.timeline-node:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 10rpx;
+  top: 24rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: #E8E8E8;
+}
+
+.timeline-node.done:not(:last-child)::before {
+  background: #52C41A;
+}
+
+.node-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #D9D9D9;
+  margin-right: 16rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+}
+
+.timeline-node.done .node-dot {
+  background: #52C41A;
+}
+
+.node-content {
+  flex: 1;
+}
+
+.node-text {
+  font-size: 26rpx;
+  color: #262626;
+  display: block;
+}
+
+.timeline-node.todo .node-text {
+  color: #8C8C8C;
+}
+
+.node-time {
+  font-size: 22rpx;
+  color: #8C8C8C;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.pending-text {
+  color: #FAAD14;
+}
+
+/* ========== 操作按钮 ========== */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.action-btn {
+  padding: 12rpx 28rpx;
+  border: 2rpx solid #D9D9D9;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #595959;
+}
+
+.action-btn.accent {
+  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  color: #FFFFFF;
+  border: none;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-emoji {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #8C8C8C;
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  color: #FFFFFF;
+  padding: 20rpx 60rpx;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}

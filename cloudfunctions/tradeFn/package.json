@@ -1,0 +1,9 @@
+{
+  "name": "tradeFn",
+  "version": "1.0.0",
+  "description": "商品与订单云函数：发布、列表、上下架、下单、支付、收货",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

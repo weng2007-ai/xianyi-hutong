@@ -1,0 +1,132 @@
+<!--pages/donate-form/donate-form.wxml-->
+<view class="donate-form-page">
+  <!-- 步骤指示器 -->
+  <view class="steps-bar">
+    <view class="step {{currentStep >= 1 ? 'active' : ''}}">
+      <view class="step-dot">1</view>
+      <text class="step-label">选物资</text>
+    </view>
+    <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 2 ? 'active' : ''}}">
+      <view class="step-dot">2</view>
+      <text class="step-label">填信息</text>
+    </view>
+    <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 3 ? 'active' : ''}}">
+      <view class="step-dot">3</view>
+      <text class="step-label">预约点</text>
+    </view>
+  </view>
+
+  <!-- 第1步：选择物资类型 -->
+  <view class="step-content" wx:if="{{currentStep === 1}}">
+    <view class="card">
+      <view class="form-title">选择捐赠物资类型</view>
+      <view class="form-tip">感谢您的公益之心，请选择要捐赠的物资类型</view>
+      <view class="type-grid">
+        <view class="type-card {{itemType === item.key ? 'active' : ''}}" wx:for="{{itemTypes}}" wx:key="key" bindtap="onTypeTap" data-type="{{item.key}}">
+          <view class="type-emoji" style="background:{{item.bgColor}}">{{item.emoji}}</view>
+          <text class="type-name">{{item.text}}</text>
+          <text class="type-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="step-actions">
+      <view class="btn-accent {{!itemType ? 'btn-disabled' : ''}}" bindtap="nextStep">下一步</view>
+    </view>
+  </view>
+
+  <!-- 第2步：填写物资信息 -->
+  <view class="step-content" wx:if="{{currentStep === 2}}">
+    <view class="card">
+      <view class="form-title">物资信息</view>
+
+      <view class="form-item">
+        <text class="form-label">物资描述<text class="required">*</text></text>
+        <input class="form-input" placeholder="如：单人棉被、高数教材、棉衣外套" maxlength="30" value="{{itemDesc}}" bindinput="onDescInput" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">数量<text class="required">*</text></text>
+        <view class="quantity-box">
+          <view class="quantity-btn" bindtap="onQuantityMinus">-</view>
+          <input class="quantity-input" type="number" value="{{quantity}}" bindinput="onQuantityInput" />
+          <view class="quantity-btn" bindtap="onQuantityPlus">+</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">估算重量(kg)<text class="required">*</text></text>
+        <input class="form-input" type="digit" placeholder="如：2.5" value="{{weight}}" bindinput="onWeightInput" />
+        <text class="form-tip-text">参考：棉被约2kg/床，书籍约0.5kg/本，衣物约0.3kg/件</text>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">物资照片（选填）</text>
+        <view class="image-grid">
+          <view class="image-item" wx:for="{{images}}" wx:key="*this">
+            <image src="{{item}}" mode="aspectFill" />
+            <view class="image-delete" catchtap="onDeleteImage" data-index="{{index}}">✕</view>
+          </view>
+          <view class="image-add" wx:if="{{images.length < 3}}" bindtap="onChooseImage">
+            <text class="add-icon">+</text>
+            <text class="add-text">添加</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注（选填）</text>
+        <textarea class="form-textarea" placeholder="其他需要说明的情况" maxlength="100" value="{{remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+    <view class="step-actions">
+      <view class="btn-outline" bindtap="prevStep">上一步</view>
+      <view class="btn-accent {{(!itemDesc || !quantity || !weight) ? 'btn-disabled' : ''}}" bindtap="nextStep">下一步</view>
+    </view>
+  </view>
+
+  <!-- 第3步：预约收纳点 -->
+  <view class="step-content" wx:if="{{currentStep === 3}}">
+    <view class="card">
+      <view class="form-title">选择收纳点</view>
+      <view class="form-tip">请选择方便送达的校内收纳点</view>
+      <view class="point-list">
+        <view class="point-card {{selectedPoint === index ? 'active' : ''}}" wx:for="{{points}}" wx:key="_id" bindtap="onPointTap" data-index="{{index}}">
+          <view class="point-header">
+            <text class="point-name">{{item.name}}</text>
+            <text class="tag {{item.status === 'active' ? 'tag-primary' : 'tag-default'}}">
+              {{item.status === 'active' ? '可预约' : '不可用'}}
+            </text>
+          </view>
+          <text class="point-addr">📍{{item.address}}</text>
+          <text class="point-time">⏰{{item.openTime}}</text>
+          <view class="point-load-bar">
+            <view class="point-load-fill" style="width:{{item.currentLoad / item.capacity * 100}}%"></view>
+          </view>
+          <text class="point-load-text">已收纳 {{item.currentLoad}}/{{item.capacity}}kg</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="form-title">预约送达时间</view>
+      <picker mode="date" value="{{appointDate}}" start="{{today}}" bindchange="onDateChange">
+        <view class="picker-box">{{appointDate || '请选择日期'}} ></view>
+      </picker>
+    </view>
+
+    <!-- 捐赠须知 -->
+    <view class="card notice-card">
+      <view class="notice-title">💝 捐赠须知</view>
+      <text class="notice-item">1. 物资收纳后将自动颁发电子证书</text>
+      <text class="notice-item">2. 可在「溯源大屏」实时追踪物资流向</text>
+      <text class="notice-item">3. 物资送达受助地区后将推送通知</text>
+    </view>
+
+    <view class="step-actions">
+      <view class="btn-outline" bindtap="prevStep">上一步</view>
+      <view class="btn-accent {{(selectedPoint === -1 || !appointDate) ? 'btn-disabled' : ''}}" bindtap="onSubmit">提交捐赠</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,116 @@
+<!--pages/profile-donations/profile-donations.wxml - 我的捐赠记录-->
+<view class="donations-page">
+  <!-- 顶部汇总卡片 -->
+  <view class="summary-card">
+    <view class="summary-title">我的公益贡献</view>
+    <view class="summary-stats">
+      <view class="stat-item">
+        <text class="stat-num">{{summary.totalCount}}</text>
+        <text class="stat-label">捐赠次数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{summary.totalWeight}}</text>
+        <text class="stat-label">物资重量(kg)</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{summary.certificateCount}}</text>
+        <text class="stat-label">电子证书</text>
+      </view>
+    </view>
+    <view class="summary-actions">
+      <view class="summary-btn primary" bindtap="goDonate">继续捐赠</view>
+      <view class="summary-btn outline" bindtap="goTrace">查看溯源</view>
+    </view>
+  </view>
+
+  <!-- 状态筛选Tab -->
+  <scroll-view scroll-x class="status-tabs">
+    <view
+      wx:for="{{statusTabs}}"
+      wx:key="key"
+      class="status-item {{currentStatus === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onStatusTap"
+    >{{item.text}}</view>
+  </scroll-view>
+
+  <!-- 捐赠记录列表 -->
+  <view class="donation-list" wx:if="{{donationList.length > 0}}">
+    <view class="donation-card" wx:for="{{donationList}}" wx:key="_id">
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <view class="header-left">
+          <text class="item-type">{{item.itemTypeText}}</text>
+          <text class="donate-no">编号:{{item._id}}</text>
+        </view>
+        <view class="header-status {{item.statusClass}}">
+          <text class="status-emoji">{{item.statusEmoji}}</text>
+          <text class="status-text">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 卡片内容 -->
+      <view class="card-body">
+        <text class="donation-desc">{{item.itemDesc}}</text>
+        <view class="donation-meta">
+          <text class="meta-text">数量：{{item.quantity}}件</text>
+          <text class="meta-text">重量：{{item.weight}}kg</text>
+          <text class="meta-text">预约：{{item.appointDate}}</text>
+        </view>
+        <view class="donation-point">
+          <text class="point-icon">📍</text>
+          <text class="point-text">收纳点：{{item.pointName}}</text>
+        </view>
+        <view class="donation-recipient" wx:if="{{item.recipient}}">
+          <text class="recipient-icon">🎁</text>
+          <text class="recipient-text">受助方：{{item.recipient}}</text>
+        </view>
+      </view>
+
+      <!-- 溯源时间线（展开时显示） -->
+      <view class="timeline-section" wx:if="{{item.expanded}}">
+        <view class="timeline-title">溯源进度</view>
+        <view class="timeline">
+          <view
+            wx:for="{{item.timeline}}"
+            wx:for-item="node"
+            wx:key="text"
+            class="timeline-node {{node.done ? 'done' : 'todo'}}"
+          >
+            <view class="node-dot"></view>
+            <view class="node-content">
+              <text class="node-text">{{node.text}}</text>
+              <text class="node-time" wx:if="{{node.time}}">{{node.time}}</text>
+              <text class="node-time pending-text" wx:else>待处理</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 卡片操作 -->
+      <view class="card-actions">
+        <view
+          class="action-btn"
+          data-index="{{index}}"
+          bindtap="onToggleTimeline"
+        >{{item.expanded ? '收起进度' : '查看进度'}}</view>
+        <view
+          wx:if="{{item.hasCertificate}}"
+          class="action-btn accent"
+          data-id="{{item._id}}"
+          data-certno="{{item.certificateNo}}"
+          bindtap="onViewCertificate"
+        >查看证书</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-emoji">📦</text>
+    <text class="empty-text">暂无捐赠记录</text>
+    <view class="empty-btn" bindtap="goDonate">立即捐赠</view>
+  </view>
+</view>

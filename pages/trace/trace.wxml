@@ -1,0 +1,92 @@
+<!--pages/trace/trace.wxml-->
+<view class="trace-page">
+  <!-- Tab切换 -->
+  <view class="trace-tabs">
+    <view class="trace-tab {{currentTab === 'fund' ? 'active' : ''}}" bindtap="onTabChange" data-tab="fund">资金流向</view>
+    <view class="trace-tab {{currentTab === 'material' ? 'active' : ''}}" bindtap="onTabChange" data-tab="material">物资流向</view>
+  </view>
+
+  <!-- 资金流向 -->
+  <view wx:if="{{currentTab === 'fund'}}">
+    <!-- 资金总览 -->
+    <view class="fund-summary">
+      <view class="fund-item">
+        <text class="fund-label">累计收入</text>
+        <text class="fund-num text-primary">¥{{fundSummary.income}}</text>
+      </view>
+      <view class="fund-divider"></view>
+      <view class="fund-item">
+        <text class="fund-label">累计支出</text>
+        <text class="fund-num text-danger">¥{{fundSummary.expense}}</text>
+      </view>
+      <view class="fund-divider"></view>
+      <view class="fund-item">
+        <text class="fund-label">当前结余</text>
+        <text class="fund-num text-accent">¥{{fundSummary.balance}}</text>
+      </view>
+    </view>
+
+    <!-- 资金流水列表 -->
+    <view class="section">
+      <text class="section-title">收支明细（逐笔公示）</text>
+      <view class="flow-list">
+        <view class="flow-item" wx:for="{{fundFlows}}" wx:key="_id">
+          <view class="flow-left">
+            <view class="flow-icon {{item.type === 'income' ? 'flow-icon-in' : 'flow-icon-out'}}">
+              {{item.type === 'income' ? '↓' : '↑'}}
+            </view>
+            <view class="flow-info">
+              <text class="flow-desc">{{item.description}}</text>
+              <text class="flow-time">{{item.timeText}}</text>
+            </view>
+          </view>
+          <view class="flow-right">
+            <text class="flow-amount {{item.type === 'income' ? 'text-primary' : 'text-danger'}}">
+              {{item.type === 'income' ? '+' : '-'}}¥{{item.amount}}
+            </text>
+            <text class="flow-balance">结余 ¥{{item.balanceAfter}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 物资流向 -->
+  <view wx:if="{{currentTab === 'material'}}">
+    <!-- 地图区域 -->
+    <view class="map-section">
+      <text class="section-title">帮扶地区分布</text>
+      <map class="trace-map" longitude="{{mapCenter.longitude}}" latitude="{{mapCenter.latitude}}" scale="{{mapScale}}" markers="{{markers}}">
+      </map>
+      <view class="map-legend">
+        <view class="legend-item">
+          <view class="legend-dot legend-dot-orange"></view>
+          <text class="legend-text">已帮扶地区</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 批次时间轴 -->
+    <view class="section">
+      <text class="section-title">最新物资批次进度</text>
+      <view class="batch-list">
+        <view class="batch-card card" wx:for="{{batches}}" wx:key="batchNo" bindtap="onBatchTap" data-id="{{item.batchNo}}">
+          <view class="batch-header">
+            <text class="batch-no">批次 {{item.batchNo}}</text>
+            <text class="tag {{item.statusTagClass}}">{{item.statusText}}</text>
+          </view>
+          <text class="batch-dest">目的地：{{item.destProvince}} {{item.destSchool}}</text>
+          <text class="batch-weight">物资总重：{{item.totalWeight}}kg</text>
+
+          <!-- 节点进度条 -->
+          <view class="batch-progress">
+            <view class="progress-node {{index <= item.currentNodeIndex ? 'active' : ''}}" wx:for="{{item.nodes}}" wx:key="nodeType" wx:for-item="node" wx:for-index="index">
+              <view class="node-dot"></view>
+              <text class="node-text">{{node.nodeText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
