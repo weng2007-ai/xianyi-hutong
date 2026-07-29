@@ -1,94 +1,168 @@
-/* pages/trace/trace.wxss - 溯源大屏专属样式 */
+/* pages/trace/trace.wxss - 溯源可视化大屏艺术风格样式 */
 
 .trace-page {
-  padding-bottom: 40rpx;
+  padding: 0 0 40rpx;
+  min-height: 100vh;
 }
 
-/* ========== Tab切换 ========== */
+/* ========== Tab切换 - 升级为高级毛玻璃 ========== */
 .trace-tabs {
   display: flex;
-  background: #FFFFFF;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  backdrop-filter: blur(30rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(30rpx) saturate(180%);
   margin: 24rpx;
-  border-radius: 16rpx;
-  padding: 8rpx;
+  border-radius: 28rpx;
+  padding: 10rpx;
+  box-shadow: 
+    0 12rpx 40rpx rgba(82, 196, 26, 0.1), 
+    0 2rpx 16rpx rgba(0, 0, 0, 0.03),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
 }
 
 .trace-tab {
   flex: 1;
   text-align: center;
-  padding: 20rpx 0;
-  font-size: 30rpx;
-  color: #595959;
-  border-radius: 12rpx;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #646A73;
+  border-radius: 22rpx;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-weight: 500;
+  letter-spacing: 1rpx;
 }
 
 .trace-tab.active {
-  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 25%, #73D13D 55%, #95DE64 100%);
   color: #FFFFFF;
-  font-weight: 500;
+  font-weight: 700;
+  box-shadow: 
+    0 8rpx 24rpx rgba(82, 196, 26, 0.4),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
 }
 
-/* ========== 资金总览 ========== */
+/* ========== 资金总览 - 升级为数据卡片 ========== */
 .fund-summary {
   display: flex;
   align-items: center;
-  margin: 0 24rpx 24rpx;
-  background: #FFFFFF;
-  border-radius: 16rpx;
-  padding: 32rpx 24rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  margin: 0 24rpx 28rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 255, 237, 0.8) 100%);
+  backdrop-filter: blur(30rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(30rpx) saturate(180%);
+  border-radius: 32rpx;
+  padding: 40rpx 28rpx;
+  box-shadow: 
+    0 12rpx 40rpx rgba(82, 196, 26, 0.1), 
+    0 2rpx 16rpx rgba(0, 0, 0, 0.03),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.fund-summary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(82, 196, 26, 0.3), rgba(255, 159, 64, 0.2), transparent);
 }
 
 .fund-item {
   flex: 1;
   text-align: center;
+  position: relative;
+}
+
+.fund-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 64rpx;
+  background: linear-gradient(180deg, transparent, rgba(82, 196, 26, 0.2), transparent);
 }
 
 .fund-label {
   font-size: 24rpx;
-  color: #8C8C8C;
+  color: #8F959E;
   display: block;
+  font-weight: 300;
+  letter-spacing: 1rpx;
 }
 
 .fund-num {
-  font-size: 36rpx;
-  font-weight: 700;
-  margin-top: 8rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  margin-top: 12rpx;
   display: block;
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 50%, #95DE64 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .fund-divider {
   width: 1rpx;
   height: 60rpx;
-  background: #F0F0F0;
+  background: linear-gradient(180deg, transparent, rgba(82, 196, 26, 0.15), transparent);
 }
 
-/* ========== Section通用 ========== */
+/* ========== Section通用 - 升级标题样式 ========== */
 .section {
-  margin: 0 24rpx 24rpx;
+  margin: 0 24rpx 28rpx;
 }
 
 .section-title {
-  font-size: 30rpx;
-  font-weight: 600;
-  margin-bottom: 20rpx;
-  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  color: #1F2329;
+  letter-spacing: 1rpx;
 }
 
-/* ========== 资金流水列表 ========== */
+.section-title::before {
+  content: '';
+  width: 10rpx;
+  height: 36rpx;
+  background: linear-gradient(180deg, #389E0D, #52C41A, #95DE64);
+  border-radius: 5rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.3);
+}
+
+/* ========== 资金流水列表 - 升级卡片样式 ========== */
 .flow-list {
-  background: #FFFFFF;
-  border-radius: 16rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border-radius: 28rpx;
   overflow: hidden;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  box-shadow: 
+    0 8rpx 28rpx rgba(0, 0, 0, 0.05),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
 }
 
 .flow-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24rpx;
-  border-bottom: 1rpx solid #F0F0F0;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid rgba(240, 240, 240, 0.5);
+  transition: all 0.2s ease;
+}
+
+.flow-item:active {
+  background: linear-gradient(90deg, rgba(246, 255, 237, 0.6) 0%, rgba(255, 247, 230, 0.3) 100%);
 }
 
 .flow-item:last-child {
@@ -103,25 +177,44 @@
 }
 
 .flow-icon {
-  width: 64rpx;
-  height: 64rpx;
+  width: 72rpx;
+  height: 72rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32rpx;
-  margin-right: 16rpx;
+  font-size: 36rpx;
+  margin-right: 20rpx;
   flex-shrink: 0;
+  position: relative;
+}
+
+.flow-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4rpx;
+  border-radius: 50%;
+  opacity: 0.3;
 }
 
 .flow-icon-in {
-  background: #F0F9EB;
+  background: linear-gradient(135deg, #F6FFED 0%, #D9F7BE 100%);
   color: #52C41A;
+  box-shadow: 0 6rpx 16rpx rgba(82, 196, 26, 0.2);
+}
+
+.flow-icon-in::after {
+  border: 2rpx solid #52C41A;
 }
 
 .flow-icon-out {
-  background: #FFF1F0;
-  color: #FF4D4F;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+  color: #FF9F40;
+  box-shadow: 0 6rpx 16rpx rgba(255, 159, 64, 0.2);
+}
+
+.flow-icon-out::after {
+  border: 2rpx solid #FF9F40;
 }
 
 .flow-info {
@@ -132,100 +225,164 @@
 .flow-desc {
   font-size: 28rpx;
   display: block;
+  color: #1F2329;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .flow-time {
   font-size: 22rpx;
-  color: #8C8C8C;
-  margin-top: 4rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
   display: block;
+  font-weight: 300;
 }
 
 .flow-right {
   text-align: right;
+  flex-shrink: 0;
+  margin-left: 20rpx;
 }
 
 .flow-amount {
-  font-size: 30rpx;
-  font-weight: 600;
+  font-size: 32rpx;
+  font-weight: 700;
   display: block;
+}
+
+.flow-amount.income {
+  color: #52C41A;
+}
+
+.flow-amount.expense {
+  color: #FF9F40;
 }
 
 .flow-balance {
   font-size: 22rpx;
-  color: #8C8C8C;
-  margin-top: 4rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
   display: block;
+  font-weight: 300;
 }
 
 /* ========== 地图区域 ========== */
 .map-section {
-  margin: 0 24rpx 24rpx;
+  margin: 0 24rpx 28rpx;
 }
 
 .trace-map {
   width: 100%;
-  height: 400rpx;
-  border-radius: 16rpx;
+  height: 440rpx;
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 40rpx rgba(82, 196, 26, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
 }
 
 .map-legend {
   display: flex;
   justify-content: center;
-  margin-top: 16rpx;
+  margin-top: 20rpx;
+  gap: 40rpx;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
+  padding: 12rpx 24rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  backdrop-filter: blur(10rpx);
 }
 
 .legend-dot {
-  width: 16rpx;
-  height: 16rpx;
+  width: 20rpx;
+  height: 20rpx;
   border-radius: 50%;
-  margin-right: 8rpx;
+  margin-right: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.legend-dot-green {
+  background: linear-gradient(135deg, #52C41A, #95DE64);
 }
 
 .legend-dot-orange {
-  background: #FF9F40;
+  background: linear-gradient(135deg, #FF9F40, #FFC580);
 }
 
 .legend-text {
   font-size: 24rpx;
-  color: #8C8C8C;
+  color: #646A73;
+  font-weight: 400;
 }
 
-/* ========== 批次卡片 ========== */
+/* ========== 批次卡片 - 升级时间线样式 ========== */
 .batch-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  backdrop-filter: blur(20rpx);
+  border-radius: 28rpx;
+  padding: 32rpx;
   margin-bottom: 20rpx;
+  box-shadow: 
+    0 8rpx 28rpx rgba(0, 0, 0, 0.05),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.batch-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(82, 196, 26, 0.2), transparent);
+}
+
+.batch-card:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 16rpx 44rpx rgba(0, 0, 0, 0.08);
 }
 
 .batch-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12rpx;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
 }
 
 .batch-no {
   font-size: 30rpx;
-  font-weight: 600;
+  font-weight: 700;
+  color: #1F2329;
 }
 
 .batch-dest, .batch-weight {
   font-size: 24rpx;
-  color: #595959;
+  color: #646A73;
   display: block;
   margin-top: 8rpx;
+  font-weight: 300;
 }
 
-/* ========== 节点进度条 ========== */
+.batch-weight {
+  color: #52C41A;
+  font-weight: 500;
+}
+
+/* ========== 节点进度条 - 升级为流光动画 ========== */
 .batch-progress {
   display: flex;
   justify-content: space-between;
-  margin-top: 24rpx;
-  padding: 0 8rpx;
+  margin-top: 28rpx;
+  padding: 0 4rpx;
+  position: relative;
 }
 
 .progress-node {
@@ -234,16 +391,19 @@
   align-items: center;
   flex: 1;
   position: relative;
+  z-index: 1;
 }
 
 .progress-node::before {
   content: '';
   position: absolute;
-  top: 12rpx;
+  top: 14rpx;
   left: -50%;
   width: 100%;
-  height: 4rpx;
-  background: #E8E8E8;
+  height: 6rpx;
+  background: linear-gradient(90deg, #F0F0F0, #E8E8E8);
+  border-radius: 3rpx;
+  z-index: 0;
 }
 
 .progress-node:first-child::before {
@@ -251,30 +411,45 @@
 }
 
 .progress-node.active::before {
-  background: #52C41A;
+  background: linear-gradient(90deg, #52C41A, #73D13D, #95DE64);
+  box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.3);
 }
 
 .node-dot {
-  width: 24rpx;
-  height: 24rpx;
+  width: 32rpx;
+  height: 32rpx;
   border-radius: 50%;
-  background: #E8E8E8;
-  margin-bottom: 8rpx;
+  background: linear-gradient(135deg, #F0F0F0, #E8E8E8);
+  margin-bottom: 12rpx;
   position: relative;
   z-index: 1;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 
 .progress-node.active .node-dot {
-  background: #52C41A;
+  background: linear-gradient(135deg, #389E0D, #52C41A, #73D13D);
+  box-shadow: 
+    0 6rpx 16rpx rgba(82, 196, 26, 0.4),
+    0 0 0 4rpx rgba(82, 196, 26, 0.15);
+  animation: nodePulse 2s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 6rpx 16rpx rgba(82, 196, 26, 0.4), 0 0 0 4rpx rgba(82, 196, 26, 0.15); }
+  50% { box-shadow: 0 6rpx 16rpx rgba(82, 196, 26, 0.4), 0 0 0 10rpx rgba(82, 196, 26, 0.05); }
 }
 
 .node-text {
   font-size: 20rpx;
-  color: #8C8C8C;
+  color: #BFBFBF;
   text-align: center;
+  font-weight: 400;
+  transition: all 0.3s ease;
 }
 
 .progress-node.active .node-text {
-  color: #52C41A;
-  font-weight: 500;
+  color: #389E0D;
+  font-weight: 600;
 }

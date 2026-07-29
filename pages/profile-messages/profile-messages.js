@@ -8,6 +8,8 @@ const { callFn } = require('../../utils/cloud.js')
 
 Page({
   data: {
+    // 当前tab：messages-系统通知 / chats-私信会话
+    currentTab: 'messages',
     // 当前筛选类型：all-全部 / order-订单 / donation-捐赠 / system-系统
     currentType: 'all',
     typeTabs: [
@@ -16,18 +18,25 @@ Page({
       { key: 'donation', text: '捐赠' },
       { key: 'system', text: '系统' }
     ],
-    // 消息列表
+    // 系统通知消息列表
     messageList: [],
+    // 私信会话列表
+    conversationList: [],
     // 未读数
-    unreadCount: 0
+    unreadCount: 0,
+    // 私信未读总数
+    chatUnreadCount: 0
   },
 
   onLoad() {
     this.loadMessages()
+    this.loadConversations()
   },
 
   onShow() {
     this.loadMessages()
+    this.loadConversations()
+    getApp().updateUnreadCount()
   },
 
   /**
@@ -51,11 +60,11 @@ Page({
         pageSize: 50
       }, { showLoading: false })
 
-      // 云函数返回 list + total；未读数由列表内 read 字段统计
+      // 云函数返回 list + total；未读数由列表内 isRead 字段统计
       const list = result.list || []
       this.setData({
         messageList: list,
-        unreadCount: list.filter(m => !m.read).length
+        unreadCount: list.filter(m => !m.isRead).length
       })
     } catch (err) {
       console.error('加载消息列表失败：', err)
@@ -81,11 +90,11 @@ Page({
     const msg = this.data.messageList[idx]
 
     // 标记已读
-    if (!msg.read) {
+    if (!msg.isRead) {
       try {
-        await callFn('msgFn', 'markAsRead', { messageId: msg._id }, { showLoading: false })
+        await callFn('msgFn', 'markAsRead', { id: msg._id }, { showLoading: false })
         const list = this.data.messageList
-        list[idx].read = true
+        list[idx].isRead = true
         this.setData({
           messageList: list,
           unreadCount: Math.max(0, this.data.unreadCount - 1)
@@ -128,7 +137,7 @@ Page({
             await callFn('msgFn', 'markAllAsRead', {}, {
               showLoading: true, loadingText: '处理中...'
             })
-            const list = this.data.messageList.map(item => ({ ...item, read: true }))
+            const list = this.data.messageList.map(item => ({ ...item, isRead: true }))
             this.setData({ messageList: list, unreadCount: 0 })
             wx.showToast({ title: '已全部标记为已读', icon: 'success' })
           } catch (err) {
@@ -144,7 +153,7 @@ Page({
    * 对接云函数 msgFn.clearRead
    */
   onClearRead() {
-    const hasRead = this.data.messageList.some(item => item.read)
+    const hasRead = this.data.messageList.some(item => item.isRead)
     if (!hasRead) {
       wx.showToast({ title: '没有已读消息', icon: 'none' })
       return
@@ -158,7 +167,7 @@ Page({
             await callFn('msgFn', 'clearRead', {}, {
               showLoading: true, loadingText: '清理中...'
             })
-            const list = this.data.messageList.filter(item => !item.read)
+            const list = this.data.messageList.filter(item => !item.isRead)
             this.setData({ messageList: list })
             wx.showToast({ title: '已清空', icon: 'success' })
           } catch (err) {
@@ -170,9 +179,40 @@ Page({
   },
 
   /**
-   * 联系AI客服
+   * 切换tab（通知/私信）
    */
-  goChat() {
-    wx.navigateTo({ url: '/pages/chat/chat' })
-  }
+  onTabTap(e) {
+    const tab = e.currentTarget.dataset.tab
+    this.setData({ currentTab: tab })
+  },
+
+  /**
+   * 加载私信会话列表
+   */
+  async loadConversations() {
+    try {
+      const result = await callFn('msgFn', 'getConversations', {
+        page: 1,
+        pageSize: 50
+      }, { showLoading: false })
+      this.setData({
+        conversationList: result.list || [],
+        chatUnreadCount: result.unreadTotal || 0
+      })
+    } catch (err) {
+      console.error('加载私信会话失败：', err)
+    }
+  },
+
+  /**
+   * 点击会话进入聊天
+   */
+  onConversationTap(e) {
+    const idx = e.currentTarget.dataset.index
+    const conv = this.data.conversationList[idx]
+    wx.navigateTo({
+      url: `/pages/profile-messages/chat?peerOpenid=${conv.peerOpenid}&peerName=${encodeURIComponent(conv.peerName || '用户')}&productId=${conv.productId || ''}`
+    })
+  },
+
 })

@@ -21,7 +21,8 @@
         <text class="order-status {{item.statusClass}}">{{item.statusText}}</text>
       </view>
       <view class="order-product" bindtap="goDetail" data-id="{{item.productId}}">
-        <view class="order-img" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
+        <image class="order-img" wx:if="{{item.productImage}}" src="{{item.productImage}}" mode="aspectFill"></image>
+        <view class="order-img order-img-placeholder" wx:else style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
         <view class="order-info">
           <text class="order-title">{{item.productTitle}}</text>
           <text class="order-time">{{item.createTimeText}}</text>
@@ -40,7 +41,8 @@
         <view class="action-btn" wx:if="{{item.status === 'pending' && currentRole === 'buyer'}}" bindtap="onPay" data-id="{{item._id}}">去支付</view>
         <view class="action-btn" wx:if="{{item.status === 'pending'}}" bindtap="onCancel" data-id="{{item._id}}">取消订单</view>
         <view class="action-btn action-btn-primary" wx:if="{{item.status === 'paid' && currentRole === 'buyer'}}" bindtap="onConfirm" data-id="{{item._id}}">确认收货</view>
-        <view class="action-btn" wx:if="{{item.status === 'received'}}" bindtap="onReview" data-id="{{item._id}}">评价</view>
+        <view class="action-btn action-btn-primary" wx:if="{{item.status === 'received' && !item.isReviewed && currentRole === 'buyer'}}" bindtap="onReview" data-id="{{item._id}}">去评价</view>
+        <view class="action-btn action-btn-reviewed" wx:if="{{item.status === 'received' && item.isReviewed}}">已评价</view>
       </view>
     </view>
   </view>
@@ -50,3 +52,5 @@
     <text class="empty-state-text">暂时没有相关订单～</text>
   </view>
 </view>
+
+<ai-pet />

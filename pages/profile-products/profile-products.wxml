@@ -22,6 +22,7 @@
           <view class="product-ops">
             <view class="op-btn" wx:if="{{item.status === 'on_sale'}}" bindtap="onEdit" data-id="{{item._id}}">编辑</view>
             <view class="op-btn" wx:if="{{item.status === 'on_sale'}}" bindtap="onOffShelf" data-id="{{item._id}}">下架</view>
+            <view class="op-btn op-btn-danger" wx:if="{{item.status === 'on_sale'}}" bindtap="onRevoke" data-id="{{item._id}}" data-title="{{item.title}}">撤销</view>
             <view class="op-btn" wx:if="{{item.status === 'off_shelf'}}" bindtap="onReshelf" data-id="{{item._id}}">重新上架</view>
             <view class="op-btn" wx:if="{{item.status === 'sold'}}" bindtap="goOrders">查看订单</view>
           </view>
@@ -39,3 +40,5 @@
   <!-- 悬浮发布按钮 -->
   <view class="fab-btn" bindtap="goPublish">＋发布</view>
 </view>
+
+<ai-pet />

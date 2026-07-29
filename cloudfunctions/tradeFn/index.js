@@ -105,7 +105,8 @@ async function publishProduct(data, openid) {
 
 /**
  * 商品列表（市集页）
- * data: { keyword?, category?, status?, page=1, pageSize=10 }
+ * data: { keyword?, category?, sort?, status?, page=1, pageSize=10 }
+ * sort: latest(最新) / price_asc(价格从低到高) / price_desc(价格从高到低)
  */
 async function listProducts(data) {
   const page = data.page || 1
@@ -113,22 +114,65 @@ async function listProducts(data) {
   const where = {}
   // 默认只看在售
   where.status = data.status || 'on_sale'
-  if (data.category && data.category !== 'all') where.category = data.category
+  if (data.category && data.category !== 'all') {
+    // 父类筛选：自动包含所有子分类（如 electronic → elec_mouse + elec_keyboard + ...）
+    const CATEGORY_CHILDREN = {
+      bedding: ['bedding', 'bedding_quilt', 'bedding_pad', 'bedding_sheet', 'bedding_pillow'],
+      book: ['book', 'book_textbook', 'book_novel', 'book_exam'],
+      bike: ['bike', 'bike_bicycle', 'bike_ebike', 'bike_skateboard'],
+      daily: ['daily', 'daily_hualushui', 'daily_washing', 'daily_hanger', 'daily_kettle', 'daily_mirror', 'daily_storage'],
+      electronic: ['electronic', 'elec_mouse', 'elec_keyboard', 'elec_earphone', 'elec_upan', 'elec_powerbank',
+        'elec_charger', 'elec_lamp', 'elec_fan', 'elec_shaver', 'elec_toothbrush',
+        'elec_phone', 'elec_tablet', 'elec_laptop', 'elec_monitor']
+    }
+    const children = CATEGORY_CHILDREN[data.category]
+    if (children) {
+      where.category = db.command.in(children)
+    } else {
+      where.category = data.category
+    }
+  }
   if (data.keyword) {
     // 关键词模糊搜索（标题 + 描述）
     where.title = db.RegExp({ regexp: data.keyword, options: 'i' })
   }
 
+  // 排序逻辑
+  let orderField = 'createTime'
+  let orderType = 'desc'
+  if (data.sort === 'price_asc') {
+    orderField = 'price'
+    orderType = 'asc'
+  } else if (data.sort === 'price_desc') {
+    orderField = 'price'
+    orderType = 'desc'
+  }
+
   const countRes = await db.collection('products').where(where).count()
   const listRes = await db.collection('products')
     .where(where)
-    .orderBy('createTime', 'desc')
+    .orderBy(orderField, orderType)
     .skip((page - 1) * pageSize)
     .limit(pageSize)
     .get()
 
+  // 将云存储fileID转换为临时URL（关键修复：其他用户也能看到图片）
+  const list = await Promise.all(listRes.data.map(async (item) => {
+    if (item.images && item.images.length > 0) {
+      try {
+        const urlRes = await cloud.getTempFileURL({
+          fileList: item.images
+        })
+        item.images = urlRes.fileList.map(f => f.tempFileURL)
+      } catch (e) {
+        console.warn('获取图片临时URL失败：', e)
+      }
+    }
+    return item
+  }))
+
   return ok({
-    list: listRes.data,
+    list: list,
     total: countRes.total,
     page,
     pageSize,
@@ -149,14 +193,30 @@ async function getProductDetail(data, openid) {
   await db.collection('products').doc(data.productId).update({
     data: { viewCount: _.inc(1) }
   })
-  // 查询卖家信息（脱敏：仅返回姓名、学院、信用分）
+  // 将云存储fileID转换为临时URL
+  if (product.images && product.images.length > 0) {
+    try {
+      const urlRes = await cloud.getTempFileURL({
+        fileList: product.images
+      })
+      product.images = urlRes.fileList.map(f => f.tempFileURL)
+    } catch (e) {
+      console.warn('获取详情图片临时URL失败：', e)
+    }
+  }
+  // 查询卖家信息（脱敏：仅返回姓名、学院、信用分，卖家openid直接用product._openid）
   let seller = null
   if (product.sellerId) {
     const sellerRes = await db.collection('users').where({ studentId: product.sellerId }).get()
     if (sellerRes.data.length > 0) {
       const s = sellerRes.data[0]
-      seller = { name: s.name, college: s.college, creditScore: s.creditScore }
+      seller = { name: s.name, college: s.college, creditScore: s.creditScore, _openid: product._openid }
+    } else {
+      // users表查不到时，使用product自带的_openid
+      seller = { name: product.sellerName || '卖家', college: '', creditScore: 100, _openid: product._openid }
     }
+  } else {
+    seller = { name: product.sellerName || '卖家', college: '', creditScore: 100, _openid: product._openid }
   }
   // 当前用户是否已下单该商品（避免重复下单）
   let myOrder = null
@@ -194,8 +254,22 @@ async function listMyProducts(data, openid) {
     .skip((page - 1) * pageSize)
     .limit(pageSize)
     .get()
+
+  // 转换图片临时URL
+  const list = await Promise.all(listRes.data.map(async (item) => {
+    if (item.images && item.images.length > 0) {
+      try {
+        const urlRes = await cloud.getTempFileURL({ fileList: item.images })
+        item.images = urlRes.fileList.map(f => f.tempFileURL)
+      } catch (e) {
+        console.warn('获取我的商品图片URL失败：', e)
+      }
+    }
+    return item
+  }))
+
   return ok({
-    list: listRes.data,
+    list: list,
     total: countRes.total,
     page,
     pageSize,
@@ -275,6 +349,117 @@ async function deleteProduct(data, openid) {
     data: { status: 'deleted', updateTime: new Date() }
   })
   return ok({}, '已删除')
+}
+
+/**
+ * 撤销发布（一键撤回，卖家反悔专用）
+ * 与 offShelf 的区别：
+ *   - offShelf 仅下架，商品仍在"已下架"列表，需二次操作才能删除
+ *   - revoke 直接删除商品 + 自动取消所有未完成订单 + 退款
+ * 业务规则：
+ *   1. 只有卖家本人可撤销
+ *   2. 已售出(status=sold)商品不可撤销（交易已完成）
+ *   3. 关联的 pending/paid 订单自动取消，paid 订单触发退款
+ * data: { productId, reason? }
+ */
+async function revokeProduct(data, openid) {
+  if (!openid) return fail('未登录')
+  const res = await db.collection('products').doc(data.productId).get()
+  const product = res.data
+  if (!product) return fail('商品不存在')
+  if (product._openid !== openid) return fail('无权操作')
+  if (product.status === 'sold') return fail('商品已售出，无法撤销')
+  if (product.status === 'deleted') return fail('商品已撤销')
+
+  // 1. 查询关联的未完成订单（pending待支付 / paid已支付未确认）
+  const ordersRes = await db.collection('orders').where({
+    productId: data.productId,
+    status: _.in(['pending', 'paid'])
+  }).get()
+
+  let cancelledCount = 0
+  let refundedCount = 0
+  const now = new Date()
+  const reason = data.reason || '卖家撤销商品发布'
+
+  // 2. 逐个处理关联订单
+  for (const order of ordersRes.data) {
+    if (order.status === 'paid') {
+      // 已支付订单：需要退款
+      try {
+        // 退款给买家（钱包余额增加）
+        await db.collection('wallets').where({ _openid: order._openid }).update({
+          data: {
+            balance: _.inc(order.price),
+            updateTime: now
+          }
+        })
+        // 记录资金流水
+        await db.collection('fund_flows').add({
+          data: {
+            type: 'refund',
+            orderId: order._id,
+            productId: data.productId,
+            buyerOpenid: order._openid,
+            sellerOpenid: openid,
+            amount: order.price,
+            reason,
+            createTime: now
+          }
+        })
+        refundedCount++
+      } catch (e) {
+        console.error('[revokeProduct] 退款失败 order=' + order._id, e)
+      }
+    }
+    // 取消订单
+    await db.collection('orders').doc(order._id).update({
+      data: {
+        status: 'cancelled',
+        cancelReason: reason,
+        finishTime: now,
+        updateTime: now
+      }
+    })
+    cancelledCount++
+
+    // 3. 给买家发消息通知
+    try {
+      await db.collection('messages').add({
+        data: {
+          _openid: order._openid,
+          type: 'order_cancelled',
+          title: '订单已取消',
+          content: `您购买的商品"${product.title}"因卖家撤销发布已取消${order.status === 'paid' ? '，付款已退回钱包' : ''}`,
+          orderId: order._id,
+          productId: data.productId,
+          isRead: false,
+          createTime: now
+        }
+      })
+    } catch (e) {
+      console.warn('[revokeProduct] 发送消息失败', e)
+    }
+  }
+
+  // 4. 更新商品状态为已删除
+  await db.collection('products').doc(data.productId).update({
+    data: {
+      status: 'deleted',
+      revokeReason: reason,
+      revokeTime: now,
+      updateTime: now
+    }
+  })
+
+  let msg = '已撤销发布'
+  if (cancelledCount > 0) msg += `，自动取消${cancelledCount}个订单`
+  if (refundedCount > 0) msg += `，退款${refundedCount}笔`
+
+  return ok({
+    cancelledOrders: cancelledCount,
+    refundedOrders: refundedCount
+  }, msg)
 }
 
 // ========== 订单相关 ==========
@@ -373,8 +558,26 @@ async function listMyOrders(data, openid) {
     .skip((page - 1) * pageSize)
     .limit(pageSize)
     .get()
+
+  // 将云存储fileID转换为临时URL
+  const list = await Promise.all(listRes.data.map(async (item) => {
+    if (item.productImage && item.productImage.startsWith('cloud://')) {
+      try {
+        const urlRes = await cloud.getTempFileURL({
+          fileList: [item.productImage]
+        })
+        if (urlRes.fileList && urlRes.fileList.length > 0) {
+          item.productImage = urlRes.fileList[0].tempFileURL
+        }
+      } catch (e) {
+        console.warn('获取订单图片临时URL失败：', e)
+      }
+    }
+    return item
+  }))
+
   return ok({
-    list: listRes.data,
+    list: list,
     total: countRes.total,
     page,
     pageSize,
@@ -389,13 +592,33 @@ async function listMyOrders(data, openid) {
 async function getOrderDetail(data, openid) {
   if (!openid) return fail('未登录')
   if (!data.orderId) return fail('订单ID不能为空')
-  const res = await db.collection('orders').doc(data.orderId).get()
-  const order = res.data
+  
+  let order = null
+  try {
+    const res = await db.collection('orders').doc(data.orderId).get()
+    order = res.data
+  } catch (e) {
+    return fail('订单不存在')
+  }
+  
   if (!order) return fail('订单不存在')
   // 权限校验：仅买家或卖家可查看
   const user = await getUserByOpenid(openid)
-  if (!user || (order.buyerId !== user.studentId && order.sellerId !== user.studentId)) {
+  if (!user || (order.buyerOpenid !== openid && order.sellerOpenid !== openid)) {
     return fail('无权查看该订单')
+  }
+  // 将云存储fileID转换为临时URL
+  if (order.productImage && order.productImage.startsWith('cloud://')) {
+    try {
+      const urlRes = await cloud.getTempFileURL({
+        fileList: [order.productImage]
+      })
+      if (urlRes.fileList && urlRes.fileList.length > 0) {
+        order.productImage = urlRes.fileList[0].tempFileURL
+      }
+    } catch (e) {
+      console.warn('获取订单详情图片URL失败：', e)
+    }
   }
   return ok({ order })
 }
@@ -531,6 +754,146 @@ async function cancelOrder(data, openid) {
   return ok({}, '订单已取消')
 }
 
+// ========== 评价相关 ==========
+
+/**
+ * 买家评价卖家（仅 received 状态订单）
+ * data: { orderId, rating, content }
+ * rating: 1-5 星级
+ * content: 评价内容
+ */
+async function reviewOrder(data, openid) {
+  if (!openid) return fail('未登录')
+  if (!data.orderId) return fail('订单ID不能为空')
+  if (!data.rating || data.rating < 1 || data.rating > 5) return fail('请选择评分')
+  if (!data.content || !data.content.trim()) return fail('请填写评价内容')
+
+  const res = await db.collection('orders').doc(data.orderId).get()
+  const order = res.data
+  if (!order) return fail('订单不存在')
+  if (order.buyerOpenid !== openid) return fail('仅买家可评价')
+  if (order.status !== 'received') return fail('订单未完成，无法评价')
+  if (order.reviewId) return fail('您已评价过该订单')
+
+  const now = new Date()
+  const user = await getUserByOpenid(openid)
+  const review = {
+    orderId: order._id,
+    productId: order.productId,
+    productTitle: order.productTitle,
+    buyerId: order.buyerId,
+    buyerOpenid: openid,
+    buyerName: user ? user.name : order.buyerName,
+    buyerAvatar: user ? user.avatar : '',
+    sellerId: order.sellerId,
+    sellerOpenid: order.sellerOpenid,
+    rating: Number(data.rating),
+    content: data.content.trim(),
+    images: data.images || [],
+    isAnonymous: data.isAnonymous || false,
+    createTime: now
+  }
+  const addRes = await db.collection('reviews').add({ data: review })
+
+  // 更新订单关联评价ID
+  await db.collection('orders').doc(data.orderId).update({
+    data: { reviewId: addRes._id, reviewTime: now }
+  })
+
+  // 更新卖家信用分（根据评分调整）
+  const scoreDelta = (data.rating - 3) * 2  // 5星+4，4星+2，3星0，2星-2，1星-4
+  await db.collection('users').where({ studentId: order.sellerId }).update({
+    data: {
+      creditScore: _.inc(scoreDelta),
+      reviewCount: _.inc(1),
+      totalRating: _.inc(Number(data.rating))
+    }
+  })
+
+  // 通知卖家收到新评价
+  await db.collection('messages').add({
+    data: {
+      _openid: order.sellerOpenid,
+      type: 'review',
+      title: '收到新评价',
+      content: `买家给您的订单「${order.productTitle}」打了${'⭐'.repeat(data.rating)}，快去看看吧~`,
+      refId: addRes._id,
+      isRead: false,
+      createTime: now
+    }
+  })
+
+  return ok({ reviewId: addRes._id }, '评价成功，感谢您的反馈')
+}
+
+/**
+ * 获取商品评价列表
+ * data: { productId, page=1, pageSize=10 }
+ */
+async function getProductReviews(data) {
+  if (!data.productId) return fail('商品ID不能为空')
+  const page = data.page || 1
+  const pageSize = data.pageSize || 10
+
+  const countRes = await db.collection('reviews').where({ productId: data.productId }).count()
+  const listRes = await db.collection('reviews')
+    .where({ productId: data.productId })
+    .orderBy('createTime', 'desc')
+    .skip((page - 1) * pageSize)
+    .limit(pageSize)
+    .get()
+
+  // 计算平均评分
+  const statsRes = await db.collection('reviews').where({ productId: data.productId })
+    .aggregate()
+    .group({
+      _id: null,
+      avgRating: $.avg('$rating'),
+      total: $.sum(1)
+    })
+    .end()
+
+  const stats = statsRes.list.length > 0 ? statsRes.list[0] : { avgRating: 0, total: 0 }
+
+  return ok({
+    list: listRes.data,
+    total: countRes.total,
+    avgRating: stats.avgRating ? Math.round(stats.avgRating * 10) / 10 : 0,
+    reviewCount: stats.total,
+    page,
+    pageSize,
+    hasMore: page * pageSize < countRes.total
+  })
+}
+
+/**
+ * 获取我的评价（作为卖家视角）
+ * data: { page=1, pageSize=10 }
+ */
+async function getMyReviews(data, openid) {
+  if (!openid) return fail('未登录')
+  const user = await getUserByOpenid(openid)
+  if (!user) return fail('用户不存在')
+  const page = data.page || 1
+  const pageSize = data.pageSize || 10
+
+  const countRes = await db.collection('reviews').where({ sellerId: user.studentId }).count()
+  const listRes = await db.collection('reviews')
+    .where({ sellerId: user.studentId })
+    .orderBy('createTime', 'desc')
+    .skip((page - 1) * pageSize)
+    .limit(pageSize)
+    .get()
+
+  return ok({
+    list: listRes.data,
+    total: countRes.total,
+    page,
+    pageSize,
+    hasMore: page * pageSize < countRes.total
+  })
+}
+
 // ========== 主入口 ==========
 exports.main = async (event, context) => {
   const { action, data = {} } = event
@@ -547,6 +910,7 @@ exports.main = async (event, context) => {
       case 'offShelf': return await offShelf(data, openid)
       case 'reshelf': return await reshelf(data, openid)
       case 'deleteProduct': return await deleteProduct(data, openid)
+      case 'revokeProduct': return await revokeProduct(data, openid)
       // 订单
       case 'createOrder': return await createOrder(data, openid)
       case 'listMyOrders': return await listMyOrders(data, openid)
@@ -554,6 +918,10 @@ exports.main = async (event, context) => {
       case 'payOrder': return await payOrder(data, openid)
       case 'confirmReceived': return await confirmReceived(data, openid)
       case 'cancelOrder': return await cancelOrder(data, openid)
+      // 评价
+      case 'reviewOrder': return await reviewOrder(data, openid)
+      case 'getProductReviews': return await getProductReviews(data)
+      case 'getMyReviews': return await getMyReviews(data, openid)
       default: return fail(`未知action: ${action}`)
     }
   } catch (err) {

@@ -3,7 +3,7 @@
  * 展示用户信息、统计数据、未读消息数
  * 对接云函数 statFn.getProfileStats / msgFn.getUnreadCount
  */
-const { callFn } = require('../../utils/cloud.js')
+const { callFn, uploadFile } = require('../../utils/cloud.js')
 
 Page({
   data: {
@@ -21,8 +21,9 @@ Page({
     this.setData({ userInfo: app.globalData.userInfo })
     if (app.globalData.userInfo) {
       this.loadDataSummary()
-      this.loadUnreadCount()
+      this.loadTotalUnread()
     }
+    app.updateUnreadCount()
   },
 
   /**
@@ -46,16 +47,79 @@ Page({
   },
 
   /**
-   * 加载未读消息数
-   * 对接云函数 msgFn.getUnreadCount
-   * 返回：count（按 type 分组的未读数 + total）
+   * 加载总未读数（系统通知 + 私信）
    */
-  async loadUnreadCount() {
+  async loadTotalUnread() {
     try {
-      const result = await callFn('msgFn', 'getUnreadCount', {}, { showLoading: false })
-      this.setData({ unreadCount: result.total || 0 })
+      const [sysResult, chatResult] = await Promise.all([
+        callFn('msgFn', 'getUnreadCount', {}, { showLoading: false }),
+        callFn('msgFn', 'getPrivateUnreadCount', {}, { showLoading: false })
+      ])
+      this.setData({
+        unreadCount: (sysResult.count || 0) + (chatResult.count || 0)
+      })
     } catch (err) {
       console.error('加载未读消息数失败：', err)
+    }
+  },
+
+  // ========== 头像 ==========
+  /**
+   * 点击头像 - 从相册选择图片更换头像
+   */
+  onAvatarTap() {
+    if (!this.checkLogin()) return
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sourceType: ['album', 'camera'],
+      sizeType: ['compressed'],
+      success: (res) => {
+        const path = res.tempFiles[0].tempFilePath
+        this._uploadAvatar(path)
+      }
+    })
+  },
+
+  /**
+   * 上传头像到云存储并更新用户信息
+   */
+  async _uploadAvatar(filePath) {
+    wx.showLoading({ title: '上传中...', mask: true })
+    try {
+      // 压缩图片
+      let finalPath = filePath
+      try {
+        const compressed = await new Promise((resolve, reject) => {
+          wx.compressImage({
+            src: filePath,
+            quality: 80,
+            compressedWidth: 400,
+            success: r => resolve(r.tempFilePath),
+            fail: reject
+          })
+        })
+        finalPath = compressed
+      } catch (e) {
+        // 压缩失败用原图
+      }
+
+      // 上传到云存储
+      const ext = finalPath.split('.').pop() || 'png'
+      const cloudPath = `avatars/${Date.now()}_${Math.floor(Math.random() * 1000)}.${ext}`
+      const fileID = await uploadFile(finalPath, cloudPath)
+
+      // 调用云函数更新头像
+      const result = await callFn('userFn', 'updateProfile', { avatar: fileID }, { showLoading: false })
+      const app = getApp()
+      app.saveLogin(result.user, app.globalData.token)
+      this.setData({ userInfo: result.user })
+      wx.hideLoading()
+      wx.showToast({ title: '头像更新成功', icon: 'success' })
+    } catch (err) {
+      wx.hideLoading()
+      console.error('头像上传失败：', err)
+      wx.showToast({ title: '头像上传失败', icon: 'none' })
     }
   },
 
@@ -87,10 +151,6 @@ Page({
   goMessages() {
     if (!this.checkLogin()) return
     wx.navigateTo({ url: '/pages/profile-messages/profile-messages' })
-  },
-
-  goChat() {
-    wx.navigateTo({ url: '/pages/chat/chat' })
   },
 
   goAbout() {

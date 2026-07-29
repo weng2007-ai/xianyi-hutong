@@ -1,69 +1,116 @@
-<!--pages/profile-messages/profile-messages.wxml - 消息通知-->
+<!--pages/profile-messages/profile-messages.wxml - 消息中心-->
 <view class="messages-page">
-  <!-- 顶部操作栏 -->
-  <view class="top-bar">
-    <view class="top-left">
-      <text class="unread-tip" wx:if="{{unreadCount > 0}}">{{unreadCount}}条未读消息</text>
-      <text class="unread-tip" wx:else>暂无未读消息</text>
+  <!-- 顶部Tab切换 -->
+  <view class="top-tabs">
+    <view class="top-tab {{currentTab === 'messages' ? 'active' : ''}}" bindtap="onTabTap" data-tab="messages">
+      <text>通知</text>
+      <view class="tab-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
     </view>
-    <view class="top-right">
-      <text class="top-action" bindtap="onMarkAllRead">全部已读</text>
-      <text class="top-action-divider">|</text>
-      <text class="top-action" bindtap="onClearRead">清空已读</text>
+    <view class="top-tab {{currentTab === 'chats' ? 'active' : ''}}" bindtap="onTabTap" data-tab="chats">
+      <text>私信</text>
+      <view class="tab-badge" wx:if="{{chatUnreadCount > 0}}">{{chatUnreadCount}}</view>
     </view>
   </view>
 
-  <!-- 类型筛选Tab -->
-  <scroll-view scroll-x class="type-tabs">
-    <view
-      wx:for="{{typeTabs}}"
-      wx:key="key"
-      class="type-item {{currentType === item.key ? 'active' : ''}}"
-      data-key="{{item.key}}"
-      bindtap="onTypeTap"
-    >{{item.text}}</view>
-  </scroll-view>
+  <!-- 系统通知面板 -->
+  <block wx:if="{{currentTab === 'messages'}}">
+    <!-- 顶部操作栏 -->
+    <view class="top-bar">
+      <view class="top-left">
+        <text class="unread-tip" wx:if="{{unreadCount > 0}}">{{unreadCount}}条未读消息</text>
+        <text class="unread-tip" wx:else>暂无未读消息</text>
+      </view>
+      <view class="top-right">
+        <text class="top-action" bindtap="onMarkAllRead">全部已读</text>
+        <text class="top-action-divider">|</text>
+        <text class="top-action" bindtap="onClearRead">清空已读</text>
+      </view>
+    </view>
 
-  <!-- 消息列表 -->
-  <view class="message-list" wx:if="{{messageList.length > 0}}">
-    <view
-      class="message-item {{item.read ? 'read' : 'unread'}}"
-      wx:for="{{messageList}}"
-      wx:key="_id"
-      data-index="{{index}}"
-      bindtap="onMessageTap"
-    >
-      <!-- 未读红点 -->
-      <view class="unread-dot" wx:if="{{!item.read}}"></view>
+    <!-- 类型筛选Tab -->
+    <scroll-view scroll-x class="type-tabs">
+      <view
+        wx:for="{{typeTabs}}"
+        wx:key="key"
+        class="type-item {{currentType === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTypeTap"
+      >{{item.text}}</view>
+    </scroll-view>
 
-      <!-- 消息图标 -->
-      <view class="msg-icon {{item.typeClass}}">{{item.icon}}</view>
+    <!-- 消息列表 -->
+    <view class="message-list" wx:if="{{messageList.length > 0}}">
+      <view
+        class="message-item {{item.isRead ? 'read' : 'unread'}}"
+        wx:for="{{messageList}}"
+        wx:key="_id"
+        data-index="{{index}}"
+        bindtap="onMessageTap"
+      >
+        <!-- 未读红点 -->
+        <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
 
-      <!-- 消息内容 -->
-      <view class="msg-content">
-        <view class="msg-header">
-          <text class="msg-title">{{item.title}}</text>
-          <text class="msg-type-tag {{item.typeClass}}">{{item.typeText}}</text>
-        </view>
-        <text class="msg-text">{{item.content}}</text>
-        <view class="msg-footer">
-          <text class="msg-time">{{item.timeDesc}}</text>
-          <text class="msg-arrow">查看详情 ></text>
+        <!-- 消息图标 -->
+        <view class="msg-icon">{{item.icon}}</view>
+
+        <!-- 消息内容 -->
+        <view class="msg-content">
+          <view class="msg-header">
+            <text class="msg-title">{{item.title}}</text>
+            <text class="msg-type-tag">{{item.typeText}}</text>
+          </view>
+          <text class="msg-text">{{item.content}}</text>
+          <view class="msg-footer">
+            <text class="msg-time">{{item.timeText}}</text>
+            <text class="msg-arrow">查看详情 ></text>
+          </view>
         </view>
       </view>
     </view>
-  </view>
 
-  <!-- 空状态 -->
-  <view class="empty-state" wx:else>
-    <text class="empty-emoji">📭</text>
-    <text class="empty-text">暂无消息通知</text>
-  </view>
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-emoji">📭</text>
+      <text class="empty-text">暂无消息通知</text>
+    </view>
+  </block>
 
-  <!-- 底部AI客服入口 -->
-  <view class="bottom-ai" bindtap="goChat">
-    <text class="ai-icon">🤖</text>
-    <text class="ai-text">有问题？问问AI客服</text>
-    <text class="ai-arrow">></text>
-  </view>
+  <!-- 私信会话面板 -->
+  <block wx:if="{{currentTab === 'chats'}}">
+    <view class="conversation-list" wx:if="{{conversationList.length > 0}}">
+      <view
+        class="conversation-item {{item.unreadCount > 0 ? 'unread' : ''}}"
+        wx:for="{{conversationList}}"
+        wx:key="peerOpenid"
+        data-index="{{index}}"
+        bindtap="onConversationTap"
+      >
+        <!-- 头像 -->
+        <view class="conv-avatar">
+          <image wx:if="{{item.peerAvatar}}" src="{{item.peerAvatar}}" class="avatar-img" mode="aspectFill" />
+          <text wx:else class="avatar-emoji">👤</text>
+          <view class="unread-dot-conv" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</view>
+        </view>
+
+        <!-- 内容 -->
+        <view class="conv-content">
+          <view class="conv-header">
+            <text class="conv-name">{{item.peerName}}</text>
+            <text class="conv-time">{{item.timeText}}</text>
+          </view>
+          <text class="conv-last-msg">{{item.lastContent}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 私信空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-emoji">💬</text>
+      <text class="empty-text">暂无私信消息</text>
+      <text class="empty-sub">商品详情页点击"联系卖家"即可发起私信</text>
+    </view>
+  </block>
+
 </view>
+
+<ai-pet />

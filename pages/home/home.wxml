@@ -87,7 +87,11 @@
     </view>
     <view class="recommend-list">
       <view class="recommend-item" wx:for="{{recommendList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
-        <view class="recommend-img" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
+        <!-- 商品图片：优先显示云存储实拍图，无图时回退到分类emoji占位 -->
+        <block wx:if="{{item.coverImage}}">
+          <image class="recommend-img" src="{{item.coverImage}}" mode="aspectFill" lazy-load="{{true}}" />
+        </block>
+        <view wx:else class="recommend-img recommend-img-placeholder" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
         <view class="recommend-info">
           <text class="recommend-title">{{item.title}}</text>
           <text class="price">¥{{item.price}}</text>
@@ -99,3 +103,6 @@
     </view>
   </view>
 </view>
+
+<!-- 全局悬浮AI桌宠 -->
+<ai-pet />

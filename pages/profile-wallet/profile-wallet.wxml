@@ -77,3 +77,5 @@
     <text>没有更多了</text>
   </view>
 </view>
+
+<ai-pet />

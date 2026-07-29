@@ -3,29 +3,101 @@
 .donations-page {
   padding: 24rpx;
   padding-bottom: 200rpx;
+  min-height: 100vh;
+  background: linear-gradient(165deg, #FFF9F0 0%, #FFFEFA 35%, #F0F9EB 70%, #FFF5E8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰光晕 */
+.donations-page::before {
+  content: '';
+  position: absolute;
+  top: -180rpx;
+  right: -140rpx;
+  width: 480rpx;
+  height: 480rpx;
+  background: radial-gradient(circle, rgba(255, 159, 64, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.donations-page::after {
+  content: '';
+  position: absolute;
+  bottom: 120rpx;
+  left: -160rpx;
+  width: 440rpx;
+  height: 440rpx;
+  background: radial-gradient(circle, rgba(82, 196, 26, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 /* ========== 汇总卡片 ========== */
 .summary-card {
-  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
-  border-radius: 20rpx;
-  padding: 32rpx 24rpx;
-  margin-bottom: 24rpx;
-  box-shadow: 0 8rpx 20rpx rgba(255, 159, 64, 0.25);
+  position: relative;
+  background: linear-gradient(135deg, #D46B08 0%, #FF9F40 30%, #FFB266 65%, #FFC991 100%);
+  border-radius: 36rpx;
+  padding: 40rpx 32rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow:
+    0 20rpx 48rpx rgba(255, 159, 64, 0.35),
+    0 6rpx 16rpx rgba(255, 159, 64, 0.18),
+    inset 0 4rpx 0 rgba(255, 255, 255, 0.3),
+    inset 0 -4rpx 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 卡片表面流光 */
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -30%;
+  width: 80%;
+  height: 200%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+  transform: rotate(15deg);
+  animation: cardShine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 卡片右上角装饰圆 */
+.summary-card::after {
+  content: '';
+  position: absolute;
+  top: -80rpx;
+  right: -80rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes cardShine {
+  0%, 100% { transform: translateX(0) rotate(15deg); opacity: 0.4; }
+  50% { transform: translateX(60rpx) rotate(15deg); opacity: 0.8; }
 }
 
 .summary-title {
   font-size: 28rpx;
   color: #FFFFFF;
   opacity: 0.9;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
+  letter-spacing: 2rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .summary-stats {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .stat-item {
@@ -36,114 +108,141 @@
 }
 
 .stat-num {
-  font-size: 48rpx;
-  font-weight: 600;
+  font-size: 56rpx;
+  font-weight: 800;
   color: #FFFFFF;
   line-height: 1.2;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  letter-spacing: 1rpx;
 }
 
 .stat-label {
   font-size: 22rpx;
   color: #FFFFFF;
-  opacity: 0.85;
-  margin-top: 8rpx;
+  opacity: 0.9;
+  margin-top: 10rpx;
+  letter-spacing: 1rpx;
 }
 
 .stat-divider {
   width: 1rpx;
-  height: 60rpx;
-  background: rgba(255, 255, 255, 0.3);
+  height: 64rpx;
+  background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
 }
 
 .summary-actions {
   display: flex;
   gap: 16rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .summary-btn {
   flex: 1;
   text-align: center;
-  padding: 18rpx 0;
-  border-radius: 36rpx;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
   font-size: 26rpx;
-  font-weight: 500;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.summary-btn:active {
+  transform: scale(0.96);
 }
 
 .summary-btn.primary {
-  background: #FFFFFF;
-  color: #FF9F40;
+  background: rgba(255, 255, 255, 0.95);
+  color: #D46B08;
+  box-shadow:
+    0 8rpx 20rpx rgba(0, 0, 0, 0.1),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.8);
 }
 
 .summary-btn.outline {
   background: transparent;
   color: #FFFFFF;
-  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
 }
 
 /* ========== 状态Tab ========== */
 .status-tabs {
   white-space: nowrap;
-  padding: 16rpx 0;
-  margin-bottom: 16rpx;
+  padding: 8rpx 0 20rpx;
+  margin-bottom: 8rpx;
 }
 
 .status-item {
   display: inline-block;
-  padding: 8rpx 24rpx;
+  padding: 12rpx 32rpx;
   margin-right: 16rpx;
-  background: #FFFFFF;
-  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20rpx);
+  border-radius: 36rpx;
   font-size: 24rpx;
   color: #595959;
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .status-item.active {
-  background: #FFF7E6;
-  color: #FF9F40;
-  font-weight: 500;
+  background: linear-gradient(135deg, #D46B08 0%, #FF9F40 50%, #FFB266 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow:
+    0 6rpx 18rpx rgba(255, 159, 64, 0.35),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
 }
 
 /* ========== 捐赠卡片 ========== */
 .donation-card {
-  background: #FFFFFF;
-  border-radius: 16rpx;
-  padding: 24rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24rpx);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow:
+    0 10rpx 32rpx rgba(0, 0, 0, 0.06),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 16rpx;
-  border-bottom: 1rpx solid #F0F0F0;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(240, 240, 240, 0.7);
 }
 
 .header-left {
   display: flex;
   flex-direction: column;
-  gap: 6rpx;
+  gap: 8rpx;
 }
 
 .item-type {
-  font-size: 28rpx;
-  font-weight: 500;
+  font-size: 30rpx;
+  font-weight: 600;
   color: #262626;
 }
 
 .donate-no {
   font-size: 22rpx;
   color: #8C8C8C;
+  letter-spacing: 0.5rpx;
 }
 
 .header-status {
   display: flex;
   align-items: center;
   gap: 6rpx;
-  padding: 6rpx 16rpx;
-  border-radius: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
   font-size: 24rpx;
+  font-weight: 500;
 }
 
 .status-emoji {
@@ -151,34 +250,35 @@
 }
 
 .header-status.pending {
-  background: #FFF7E6;
-  color: #FAAD14;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+  color: #D46B08;
 }
 
 .header-status.shipping {
-  background: #E6F7FF;
-  color: #1890FF;
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE7FF 100%);
+  color: #096DD9;
 }
 
 .header-status.arrived {
-  background: #F0F9EB;
-  color: #52C41A;
+  background: linear-gradient(135deg, #F0F9EB 0%, #D9F7BE 100%);
+  color: #389E0D;
 }
 
 .header-status.issued {
-  background: #F6FFED;
-  color: #52C41A;
+  background: linear-gradient(135deg, #F6FFED 0%, #D9F7BE 100%);
+  color: #389E0D;
 }
 
 .card-body {
-  padding: 20rpx 0;
+  padding: 24rpx 0;
 }
 
 .donation-desc {
   font-size: 28rpx;
   color: #262626;
   display: block;
-  margin-bottom: 12rpx;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
 }
 
 .donation-meta {
@@ -214,17 +314,19 @@
 
 /* ========== 时间线 ========== */
 .timeline-section {
-  background: #FAFAF7;
-  border-radius: 12rpx;
-  padding: 20rpx;
-  margin: 16rpx 0;
+  background: linear-gradient(135deg, #FAFAF7 0%, #F5F5F0 100%);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 20rpx 0;
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
 }
 
 .timeline-title {
   font-size: 24rpx;
   color: #595959;
-  margin-bottom: 16rpx;
-  font-weight: 500;
+  margin-bottom: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 .timeline {
@@ -235,7 +337,7 @@
   display: flex;
   align-items: flex-start;
   position: relative;
-  padding-bottom: 24rpx;
+  padding-bottom: 28rpx;
 }
 
 .timeline-node:last-child {
@@ -246,28 +348,33 @@
   content: '';
   position: absolute;
   left: 10rpx;
-  top: 24rpx;
+  top: 28rpx;
   bottom: 0;
   width: 2rpx;
-  background: #E8E8E8;
+  background: linear-gradient(to bottom, #E8E8E8 0%, #F0F0F0 100%);
 }
 
 .timeline-node.done:not(:last-child)::before {
-  background: #52C41A;
+  background: linear-gradient(to bottom, #52C41A 0%, #73D13D 100%);
+  box-shadow: 0 0 8rpx rgba(82, 196, 26, 0.3);
 }
 
 .node-dot {
-  width: 20rpx;
-  height: 20rpx;
+  width: 22rpx;
+  height: 22rpx;
   border-radius: 50%;
   background: #D9D9D9;
-  margin-right: 16rpx;
+  margin-right: 18rpx;
   margin-top: 6rpx;
   flex-shrink: 0;
+  transition: all 0.3s;
 }
 
 .timeline-node.done .node-dot {
-  background: #52C41A;
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 100%);
+  box-shadow:
+    0 0 0 4rpx rgba(82, 196, 26, 0.15),
+    0 2rpx 6rpx rgba(82, 196, 26, 0.4);
 }
 
 .node-content {
@@ -278,6 +385,7 @@
   font-size: 26rpx;
   color: #262626;
   display: block;
+  font-weight: 500;
 }
 
 .timeline-node.todo .node-text {
@@ -287,12 +395,13 @@
 .node-time {
   font-size: 22rpx;
   color: #8C8C8C;
-  margin-top: 4rpx;
+  margin-top: 6rpx;
   display: block;
 }
 
 .pending-text {
-  color: #FAAD14;
+  color: #D46B08;
+  font-weight: 600;
 }
 
 /* ========== 操作按钮 ========== */
@@ -300,22 +409,32 @@
   display: flex;
   justify-content: flex-end;
   gap: 16rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid #F0F0F0;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(240, 240, 240, 0.7);
 }
 
 .action-btn {
-  padding: 12rpx 28rpx;
+  padding: 14rpx 32rpx;
   border: 2rpx solid #D9D9D9;
   border-radius: 32rpx;
   font-size: 24rpx;
   color: #595959;
+  background: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s;
+}
+
+.action-btn:active {
+  transform: scale(0.94);
 }
 
 .action-btn.accent {
-  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  background: linear-gradient(135deg, #D46B08 0%, #FF9F40 50%, #FFB266 100%);
   color: #FFFFFF;
   border: none;
+  font-weight: 600;
+  box-shadow:
+    0 8rpx 20rpx rgba(255, 159, 64, 0.35),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
 }
 
 /* ========== 空状态 ========== */
@@ -323,26 +442,43 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 120rpx 40rpx;
+  padding: 140rpx 40rpx;
 }
 
 .empty-emoji {
-  font-size: 120rpx;
-  margin-bottom: 24rpx;
-  opacity: 0.6;
+  font-size: 140rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.7;
+  filter: drop-shadow(0 8rpx 16rpx rgba(0, 0, 0, 0.1));
+  animation: emptyFloat 3s ease-in-out infinite;
+}
+
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
 }
 
 .empty-text {
   font-size: 28rpx;
   color: #8C8C8C;
-  margin-bottom: 32rpx;
+  margin-bottom: 36rpx;
+  letter-spacing: 1rpx;
 }
 
 .empty-btn {
-  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  background: linear-gradient(135deg, #D46B08 0%, #FF9F40 50%, #FFB266 100%);
   color: #FFFFFF;
-  padding: 20rpx 60rpx;
+  padding: 22rpx 64rpx;
   border-radius: 48rpx;
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  box-shadow:
+    0 12rpx 32rpx rgba(255, 159, 64, 0.4),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s;
+}
+
+.empty-btn:active {
+  transform: scale(0.94);
 }

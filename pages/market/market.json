@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "二手市集",
   "enablePullDownRefresh": false,
-  "onReachBottomDistance": 100
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

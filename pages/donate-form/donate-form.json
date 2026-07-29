@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "公益捐赠",
-  "disableScroll": false
+  "disableScroll": false,
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

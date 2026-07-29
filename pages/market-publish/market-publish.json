@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "发布闲置",
-  "disableScroll": false
+  "disableScroll": false,
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

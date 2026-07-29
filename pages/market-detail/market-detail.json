@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "商品详情",
-  "enablePullDownRefresh": false
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

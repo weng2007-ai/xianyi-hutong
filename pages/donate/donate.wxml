@@ -98,3 +98,6 @@
     <text class="my-donate-arrow">></text>
   </view>
 </view>
+
+<!-- 全局悬浮AI桌宠 -->
+<ai-pet />

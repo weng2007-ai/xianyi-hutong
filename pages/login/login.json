@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "登录",
-  "disableScroll": false
+  "disableScroll": false,
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

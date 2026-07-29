@@ -64,3 +64,5 @@
     <text class="footer-text">毕业季闲置流转 · 公益捐赠暖人心</text>
   </view>
 </view>
+
+<ai-pet />

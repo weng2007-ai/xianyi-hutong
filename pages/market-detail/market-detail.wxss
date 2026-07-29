@@ -1,197 +1,352 @@
-/* pages/market-detail/market-detail.wxss - 商品详情页样式 */
+/* pages/market-detail/market-detail.wxss - 商品详情艺术风格样式 - 全面升级 */
 
 .detail-page {
-  padding-bottom: 140rpx;
+  padding-bottom: 160rpx;
 }
 
-/* ========== 图片轮播 ========== */
+/* ========== 图片轮播 - 升级为全屏沉浸式 ========== */
 .img-swiper {
   width: 100%;
-  height: 600rpx;
+  height: 640rpx;
+  position: relative;
+}
+
+.img-swiper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.6));
+  pointer-events: none;
+  z-index: 1;
 }
 
 .img-item {
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.img-item-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 200rpx;
+  font-size: 220rpx;
+  background: linear-gradient(145deg, #F6FFED 0%, #D9F7BE 50%, #B7EB8F 100%);
 }
 
-/* ========== 价格卡 ========== */
+/* ========== 价格卡 - 升级为艺术价格展示 ========== */
 .price-card {
-  background: #FFFFFF;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(40rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(40rpx) saturate(180%);
+  padding: 36rpx 32rpx;
+  margin-bottom: 20rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  box-shadow: 
+    0 16rpx 48rpx rgba(0, 0, 0, 0.06),
+    0 4rpx 16rpx rgba(82, 196, 26, 0.04),
+    inset 0 2rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.price-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, transparent, rgba(82, 196, 26, 0.3), rgba(255, 159, 64, 0.2), transparent);
 }
 
 .price-row {
   display: flex;
   align-items: baseline;
-  gap: 16rpx;
-  margin-bottom: 12rpx;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
 }
 
 .price-card .price .price-integer {
-  font-size: 56rpx;
+  font-size: 72rpx;
+  font-weight: 800;
+  background: linear-gradient(135deg, #CF1322 0%, #FF4D4F 40%, #FF7875 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1rpx;
 }
 
 .suggest-price {
   font-size: 22rpx;
   color: #FF9F40;
-  background: #FFF7E6;
-  padding: 4rpx 12rpx;
-  border-radius: 8rpx;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-weight: 600;
+  border: 1rpx solid rgba(255, 159, 64, 0.15);
+  box-shadow: 0 2rpx 8rpx rgba(255, 159, 64, 0.1);
 }
 
 .product-title {
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 38rpx;
+  font-weight: 700;
   line-height: 1.5;
   display: block;
+  color: #1F2329;
+  letter-spacing: 1rpx;
 }
 
 .product-tags {
   display: flex;
   gap: 12rpx;
-  margin-top: 16rpx;
+  margin-top: 20rpx;
+  flex-wrap: wrap;
 }
 
-/* ========== 卖家卡 ========== */
+/* ========== 卖家卡 - 升级为艺术卖家信息 ========== */
 .seller-card {
   display: flex;
   align-items: center;
-  margin: 0 24rpx 16rpx;
-  padding: 24rpx;
+  margin: 0 24rpx 20rpx;
+  padding: 32rpx 28rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 255, 237, 0.8) 100%);
+  backdrop-filter: blur(30rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(30rpx) saturate(180%);
+  border-radius: 32rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 12rpx 40rpx rgba(82, 196, 26, 0.08),
+    0 2rpx 16rpx rgba(0, 0, 0, 0.03),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
 }
 
 .seller-avatar {
-  width: 80rpx;
-  height: 80rpx;
+  width: 96rpx;
+  height: 96rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  background: linear-gradient(145deg, #389E0D 0%, #52C41A 40%, #73D13D 70%, #95DE64 100%);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32rpx;
-  font-weight: 600;
-  margin-right: 20rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-right: 24rpx;
+  box-shadow: 
+    0 12rpx 28rpx rgba(82, 196, 26, 0.3),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
 }
 
 .seller-info {
   flex: 1;
+  min-width: 0;
 }
 
 .seller-name {
-  font-size: 28rpx;
-  font-weight: 500;
+  font-size: 32rpx;
+  font-weight: 700;
   display: block;
+  color: #1F2329;
+  letter-spacing: 1rpx;
 }
 
 .seller-credit {
-  font-size: 22rpx;
-  color: #8C8C8C;
-  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: #8F959E;
+  margin-top: 8rpx;
   display: block;
+  font-weight: 300;
+  letter-spacing: 1rpx;
 }
 
 .seller-contact {
-  background: #F0F9EB;
-  color: #52C41A;
-  font-size: 24rpx;
-  padding: 12rpx 24rpx;
-  border-radius: 24rpx;
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 40%, #73D13D 70%, #95DE64 100%);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  padding: 18rpx 32rpx;
+  border-radius: 32rpx;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 8rpx 24rpx rgba(82, 196, 26, 0.3),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.25);
+  letter-spacing: 1rpx;
 }
 
-/* ========== 描述卡 ========== */
+.seller-contact:active {
+  transform: scale(0.94) translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.25);
+}
+
+/* ========== 描述卡 - 升级为艺术描述区 ========== */
 .desc-card {
-  margin: 0 24rpx 16rpx;
+  margin: 0 24rpx 20rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 100%);
+  backdrop-filter: blur(30rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(30rpx) saturate(180%);
+  border-radius: 32rpx;
+  padding: 36rpx 32rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 12rpx 40rpx rgba(0, 0, 0, 0.05),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
 }
 
 .desc-title {
-  font-size: 28rpx;
-  font-weight: 600;
-  margin-bottom: 12rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  color: #1F2329;
+  letter-spacing: 1rpx;
+}
+
+.desc-title::before {
+  content: '';
+  width: 10rpx;
+  height: 36rpx;
+  background: linear-gradient(180deg, #389E0D, #52C41A, #95DE64);
+  border-radius: 6rpx;
+  margin-right: 18rpx;
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.25);
 }
 
 .desc-content {
-  font-size: 28rpx;
-  color: #595959;
-  line-height: 1.7;
+  font-size: 30rpx;
+  color: #646A73;
+  line-height: 1.8;
   display: block;
+  font-weight: 400;
+  letter-spacing: 0.5rpx;
 }
 
 .desc-meta {
-  margin-top: 20rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid #F0F0F0;
+  margin-top: 28rpx;
+  padding-top: 28rpx;
+  border-top: 2rpx solid rgba(240, 240, 240, 0.6);
 }
 
 .meta-item {
   font-size: 24rpx;
-  color: #8C8C8C;
+  color: #8F959E;
   display: block;
-  margin-top: 8rpx;
+  margin-top: 12rpx;
+  font-weight: 300;
+  letter-spacing: 1rpx;
 }
 
-/* ========== 手续费说明 ========== */
+/* ========== 手续费说明 - 升级为公益温馨提示 ========== */
 .fee-card {
-  margin: 0 24rpx 16rpx;
-  background: linear-gradient(135deg, #FFF7E6 0%, #FFFFFF 100%);
+  margin: 0 24rpx 20rpx;
+  background: linear-gradient(145deg, rgba(255, 247, 230, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border-radius: 32rpx;
+  padding: 36rpx 32rpx;
+  border: 1rpx solid rgba(255, 159, 64, 0.15);
+  box-shadow: 0 8rpx 32rpx rgba(255, 159, 64, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.fee-card::before {
+  content: '';
+  position: absolute;
+  top: -40rpx;
+  right: -40rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background: radial-gradient(circle, rgba(255, 159, 64, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
 }
 
 .fee-title {
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #FF9F40;
-  margin-bottom: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #D46B08;
+  margin-bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  letter-spacing: 1rpx;
+}
+
+.fee-title::before {
+  content: '';
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #D46B08, #FA8C16, #FFC580);
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(255, 159, 64, 0.3);
 }
 
 .fee-text {
   font-size: 24rpx;
-  color: #8C8C8C;
-  line-height: 1.6;
+  color: #8C6A33;
+  line-height: 1.8;
+  font-weight: 300;
+  letter-spacing: 0.5rpx;
 }
 
-/* ========== 底部操作栏 ========== */
+/* ========== 底部操作栏 - 升级为毛玻璃操作栏 ========== */
 .action-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.98) 30%);
+  backdrop-filter: blur(40rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(40rpx) saturate(180%);
   display: flex;
   align-items: center;
-  padding: 16rpx 24rpx;
-  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.06);
+  padding: 20rpx 24rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -12rpx 40rpx rgba(0, 0, 0, 0.08);
   z-index: 100;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.9);
 }
 
 .action-icon {
   text-align: center;
-  margin-right: 32rpx;
+  margin-right: 36rpx;
+  transition: all 0.2s ease;
+}
+
+.action-icon:active {
+  transform: scale(0.88);
 }
 
 .action-icon-emoji {
-  font-size: 36rpx;
+  font-size: 44rpx;
   display: block;
 }
 
 .action-icon-text {
   font-size: 20rpx;
-  color: #8C8C8C;
+  color: #8F959E;
+  font-weight: 400;
+  margin-top: 4rpx;
+  letter-spacing: 1rpx;
 }
 
 .buy-btn {
   flex: 1;
-  height: 80rpx;
-  line-height: 80rpx;
-  font-size: 30rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
 }
 
-/* ========== 下单弹窗 ========== */
+/* ========== 下单弹窗 - 升级为底部抽屉 ========== */
 .modal-mask {
   position: fixed;
   top: 0;
@@ -199,70 +354,101 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6rpx);
   z-index: 200;
   display: flex;
   align-items: flex-end;
 }
 
 .modal-content {
-  background: #FFFFFF;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFFEFA 100%);
   width: 100%;
-  border-radius: 32rpx 32rpx 0 0;
-  padding: 32rpx;
+  border-radius: 48rpx 48rpx 0 0;
+  padding: 40rpx 36rpx;
   max-height: 85vh;
   overflow-y: auto;
+  box-shadow: 0 -16rpx 56rpx rgba(0, 0, 0, 0.12);
+  position: relative;
+  animation: modalSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #E8E8E8, #D9D9D9, #E8E8E8);
+  border-radius: 3rpx;
 }
 
 .modal-title {
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 38rpx;
+  font-weight: 700;
   text-align: center;
-  margin-bottom: 24rpx;
+  margin-bottom: 32rpx;
+  margin-top: 16rpx;
+  color: #1F2329;
+  letter-spacing: 2rpx;
 }
 
 .modal-product {
   display: flex;
-  background: #FAFAF7;
-  border-radius: 12rpx;
-  padding: 16rpx;
-  margin-bottom: 24rpx;
+  background: linear-gradient(145deg, rgba(246, 255, 237, 0.95) 0%, rgba(250, 250, 247, 0.8) 100%);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+  border: 1rpx solid rgba(82, 196, 26, 0.08);
 }
 
 .modal-img {
-  width: 120rpx;
-  height: 120rpx;
-  border-radius: 8rpx;
+  width: 136rpx;
+  height: 136rpx;
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 60rpx;
-  margin-right: 16rpx;
+  font-size: 68rpx;
+  margin-right: 20rpx;
+  background: linear-gradient(145deg, #F0F9EB, #E8F8E0);
+  box-shadow: 0 4rpx 16rpx rgba(82, 196, 26, 0.08);
 }
 
 .modal-product-info {
   flex: 1;
+  min-width: 0;
 }
 
 .modal-product-title {
-  font-size: 26rpx;
+  font-size: 28rpx;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  color: #1F2329;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .modal-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20rpx 0;
-  border-bottom: 1rpx solid #F0F0F0;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid rgba(240, 240, 240, 0.6);
 }
 
 .modal-item-column {
   flex-direction: column;
   align-items: flex-start;
-  gap: 12rpx;
+  gap: 16rpx;
 }
 
 .modal-item:last-of-type {
@@ -271,51 +457,66 @@
 
 .modal-label {
   font-size: 28rpx;
-  color: #595959;
+  color: #646A73;
+  font-weight: 400;
+  letter-spacing: 1rpx;
 }
 
 .modal-value {
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 600;
+  color: #1F2329;
 }
 
 .picker-value {
   font-size: 28rpx;
   color: #52C41A;
+  font-weight: 500;
 }
 
 .modal-input {
   width: 100%;
-  height: 72rpx;
-  background: #F5F5F5;
-  border-radius: 12rpx;
+  height: 88rpx;
+  background: linear-gradient(145deg, #F7F8FA 0%, #F0F9EB 100%);
+  border-radius: 20rpx;
   padding: 0 24rpx;
   font-size: 26rpx;
+  color: #1F2329;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.modal-input:focus {
+  background: #FFFFFF;
+  border-color: rgba(82, 196, 26, 0.3);
 }
 
 .modal-actions {
   display: flex;
   gap: 24rpx;
-  margin-top: 32rpx;
+  margin-top: 40rpx;
 }
 
 .modal-cancel {
   flex: 1;
-  height: 88rpx;
-  line-height: 84rpx;
+  height: 96rpx;
+  line-height: 92rpx;
   text-align: center;
 }
 
 .modal-confirm {
   flex: 2;
-  height: 88rpx;
-  line-height: 88rpx;
+  height: 100rpx;
+  line-height: 100rpx;
   text-align: center;
+  font-size: 34rpx;
 }
 
 /* ========== 加载与空状态 ========== */
 .loading-page {
-  padding: 200rpx 0;
+  padding: 240rpx 0;
   text-align: center;
-  color: #8C8C8C;
+  color: #8F959E;
+  font-weight: 300;
+  letter-spacing: 2rpx;
 }

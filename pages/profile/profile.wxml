@@ -4,7 +4,7 @@
   <view class="user-card">
     <view class="user-bg"></view>
     <view class="user-content" wx:if="{{userInfo}}">
-      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="onAvatarTap"></image>
       <view class="user-info">
         <text class="user-name">{{userInfo.name}}</text>
         <text class="user-meta">学号：{{userInfo.studentId}}</text>
@@ -70,16 +70,6 @@
     </view>
   </view>
 
-  <!-- AI客服入口 -->
-  <view class="menu-section card">
-    <view class="menu-item" bindtap="goChat">
-      <text class="menu-icon">🤖</text>
-      <text class="menu-text">AI智能客服</text>
-      <text class="menu-tag tag-accent">智能问答</text>
-      <text class="menu-arrow">></text>
-    </view>
-  </view>
-
   <!-- 其他设置 -->
   <view class="menu-section card">
     <view class="menu-item" bindtap="goAbout">
@@ -94,3 +84,6 @@
     </view>
   </view>
 </view>
+
+<!-- 全局悬浮AI桌宠 -->
+<ai-pet />

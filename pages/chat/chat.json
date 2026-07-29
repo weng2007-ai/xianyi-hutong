@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "AI智能客服",
   "disableScroll": true,
-  "backgroundColor": "#FAFAF7"
+  "backgroundColor": "#FAFAF7",
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
 }

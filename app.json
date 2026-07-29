@@ -14,14 +14,19 @@
     "pages/profile-products/profile-products",
     "pages/profile-donations/profile-donations",
     "pages/profile-wallet/profile-wallet",
-    "pages/profile-messages/profile-messages"
+    "pages/profile-messages/profile-messages",
+    "pages/profile-messages/chat",
+    "pages/profile-review/profile-review"
   ],
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  },
   "window": {
-    "backgroundColor": "#FAFAF7",
+    "backgroundColor": "#F0F9EB",
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarBackgroundColor": "#52C41A",
     "navigationBarTitleText": "闲益互通",
-    "navigationBarTextStyle": "black",
+    "navigationBarTextStyle": "white",
     "navigationStyle": "default",
     "enablePullDownRefresh": false
   },

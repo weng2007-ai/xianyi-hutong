@@ -1,0 +1,85 @@
+<!--components/ai-pet/ai-pet.wxml-->
+<!-- 星拾桌宠 -->
+
+<view class="ai-pet-mask" wx:if="{{panelOpen}}" bindtap="closePanel"></view>
+
+<!-- 桌宠本体 -->
+<view
+  class="pet-wrapper"
+  style="left:{{petX}}px;top:{{petY}}px;"
+  bindtouchstart="onTouchStart"
+  bindtouchmove="onTouchMove"
+  bindtouchend="noop"
+  bindtap="onTap"
+>
+  <view class="pet-container state-{{petState}}">
+    <image class="pet-img" src="/images/pet.jpg" mode="aspectFit"></image>
+  </view>
+
+  <view class="pet-bubble" wx:if="{{showBubble && !panelOpen}}">
+    <text>{{bubbleText}}</text>
+  </view>
+</view>
+
+<!-- 聊天面板 -->
+<view class="chat-panel {{panelOpen ? 'panel-show' : 'panel-hide'}}">
+  <view class="panel-header">
+    <view class="ph-left">
+      <view class="ph-avatar">⭐</view>
+      <view>
+        <text class="ph-name">星拾</text>
+        <text class="ph-status">{{thinking ? '思考中...' : '在线'}}</text>
+      </view>
+    </view>
+    <view class="ph-close" bindtap="closePanel">✕</view>
+  </view>
+
+  <scroll-view class="msg-scroll" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation enhanced show-scrollbar="{{false}}">
+    <view class="msg msg-ai" wx:if="{{messages.length === 0}}">
+      <view class="msg-avatar">⭐</view>
+      <view class="msg-bubble bubble-ai">
+        <text>你好呀～我是星拾⭐\n有什么可以帮你的？</text>
+        <view class="sug-wrap">
+          <view class="sug-item" bindtap="onSugTap" data-text="我想发布闲置，流程是什么？">📦 发布闲置流程</view>
+          <view class="sug-item" bindtap="onSugTap" data-text="九成新的被褥能卖多少钱？">💰 智能估价</view>
+          <view class="sug-item" bindtap="onSugTap" data-text="我怎么参与公益捐赠？">💚 公益捐赠</view>
+          <view class="sug-item" bindtap="onSugTap" data-text="公益物资送到哪里了？">🚚 溯源查询</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="msg {{item.role === 'user' ? 'msg-user' : 'msg-ai'}}" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+      <view class="msg-avatar {{item.role === 'user' ? 'avatar-u' : 'avatar-a'}}">{{item.role === 'user' ? '🙂' : '⭐'}}</view>
+      <view class="msg-bubble {{item.role === 'user' ? 'bubble-u' : 'bubble-ai'}}">
+        <image wx:if="{{item.type === 'image'}}" class="msg-img" src="{{item.content}}" mode="widthFix" />
+        <text wx:else>{{item.content}}</text>
+      </view>
+    </view>
+
+    <view class="msg msg-ai" wx:if="{{thinking}}">
+      <view class="msg-avatar">⭐</view>
+      <view class="msg-bubble bubble-ai">
+        <view class="loading-dots">
+          <view class="dot"></view>
+          <view class="dot d2"></view>
+          <view class="dot d3"></view>
+        </view>
+      </view>
+    </view>
+    <view style="height:30rpx;"></view>
+  </scroll-view>
+
+  <view class="input-area">
+    <input
+      class="chat-input"
+      value="{{inputText}}"
+      placeholder="问我问题，或点📷发图估价"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+      cursor-spacing="16"
+    />
+    <view class="input-btn" bindtap="chooseImage">📷</view>
+    <view class="input-btn send" bindtap="onSend" wx:if="{{inputText}}">发送</view>
+  </view>
+</view>

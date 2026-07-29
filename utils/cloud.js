@@ -12,7 +12,7 @@
  * @returns {Promise<Object>} 云函数返回的数据 data 字段
  */
 function callFn(fnName, action, data = {}, options = {}) {
-  const { showLoading = false, loadingText = '加载中', showError = true } = options
+  const { showLoading = false, loadingText = '加载中', showError = true, timeout = 0 } = options
 
   // 显示加载状态
   if (showLoading) {
@@ -20,10 +20,19 @@ function callFn(fnName, action, data = {}, options = {}) {
   }
 
   return new Promise((resolve, reject) => {
+    // 可选超时控制（仅用于AI等长耗时调用，普通调用走云函数默认超时）
+    let timer = null
+    if (timeout > 0) {
+      timer = setTimeout(() => {
+        reject(new Error(`请求超时（${timeout / 1000}秒）`))
+      }, timeout)
+    }
+
     wx.cloud.callFunction({
       name: fnName,
       data: { action, data },
       success(res) {
+        if (timer) clearTimeout(timer)
         if (showLoading) wx.hideLoading()
         // 云函数返回结构：{ code, message, data }
         const result = res.result || {}
@@ -41,6 +50,7 @@ function callFn(fnName, action, data = {}, options = {}) {
         }
       },
       fail(err) {
+        if (timer) clearTimeout(timer)
         if (showLoading) wx.hideLoading()
         console.error(`[云函数调用失败] ${fnName}.${action}:`, err)
         if (showError) {

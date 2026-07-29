@@ -1,0 +1,56 @@
+<!--pages/profile-messages/chat.wxml - 私信聊天页-->
+<view class="chat-page">
+  <!-- 关联商品卡片 -->
+  <view class="product-card" wx:if="{{productInfo}}" bindtap="onProductTap">
+    <image class="product-thumb" src="{{productInfo.coverImage}}" mode="aspectFill" wx:if="{{productInfo.coverImage}}" />
+    <view class="product-thumb-placeholder" wx:else>📦</view>
+    <view class="product-brief">
+      <text class="product-brief-title">{{productInfo.title}}</text>
+      <text class="product-brief-price">¥{{productInfo.price}}</text>
+    </view>
+    <text class="product-brief-arrow">></text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="message-scroll"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+    bindscrolltoupper="onScrollToUpper"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <!-- 加载更多提示 -->
+    <view class="load-more" wx:if="{{loading}}">加载中...</view>
+    <view class="load-more" wx:if="{{!hasMore && messageList.length > 0}}">没有更多消息了</view>
+
+    <!-- 消息气泡 -->
+    <view class="msg-item {{item.isSelf ? 'self' : 'other'}}" wx:for="{{messageList}}" wx:key="_id" id="msg-{{item._id}}">
+      <view class="msg-bubble">
+        <text class="msg-text">{{item.content}}</text>
+        <view class="msg-meta">
+          <text class="msg-time">{{item.timeText}}</text>
+          <text class="msg-status" wx:if="{{item.isSelf}}">{{item.isRead ? '已读' : '未读'}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-bar">
+    <input
+      class="msg-input"
+      placeholder="输入消息..."
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+      adjust-position
+      cursor-spacing="20"
+    />
+    <button class="send-btn {{canSend && !sending ? 'active' : ''}}" bindtap="onSend" disabled="{{!canSend || sending}}">{{sending ? '发送中' : '发送'}}</button>
+  </view>
+</view>
+
+<ai-pet />

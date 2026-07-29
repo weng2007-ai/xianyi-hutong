@@ -27,7 +27,11 @@
   <!-- 商品列表 -->
   <view class="product-list">
     <view class="product-item" wx:for="{{productList}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
-      <view class="product-img" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
+      <!-- 商品图片：优先显示图片，加载失败或无图时回退到分类emoji占位 -->
+      <block wx:if="{{item.coverImage && !item.imageError}}">
+        <image class="product-img" src="{{item.coverImage}}" mode="aspectFill" lazy-load="{{true}}" binderror="onImageError" data-index="{{index}}" />
+      </block>
+      <view wx:else class="product-img product-img-placeholder" style="background:{{item.placeholderColor}}">{{item.emoji}}</view>
       <view class="product-info">
         <text class="product-title">{{item.title}}</text>
         <view class="product-meta">
@@ -54,3 +58,6 @@
   <!-- 发布按钮（悬浮） -->
   <view class="fab-btn" bindtap="goPublish">＋发布</view>
 </view>
+
+<!-- 全局悬浮AI桌宠 -->
+<ai-pet />

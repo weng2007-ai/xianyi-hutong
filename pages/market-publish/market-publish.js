@@ -16,13 +16,45 @@ Page({
     condition: '',
     description: '',
     locationIndex: 0,
-    locationOptions: ['学生宿舍A区', '学生宿舍B区', '教学楼一楼大厅', '食堂门口'],
+    locationOptions: ['学生宿舍A区', '学生宿舍B区', '学生宿舍C区', '学生宿舍D区', '学生宿舍E区', '教学楼一楼大厅', '食堂门口', '校门口'],
     categories: [
-      { key: 'bedding', text: '被褥床品', emoji: '🛏️' },
-      { key: 'book', text: '教材书籍', emoji: '📚' },
-      { key: 'bike', text: '自行车', emoji: '🚲' },
-      { key: 'daily', text: '宿舍日用', emoji: '🧴' },
-      { key: 'electronic', text: '电子设备', emoji: '💻' },
+      // 床品类（5种）
+      { key: 'bedding_quilt', text: '被子', emoji: '🛏️' },
+      { key: 'bedding_pad', text: '床垫', emoji: '🛏️' },
+      { key: 'bedding_sheet', text: '床单', emoji: '🛏️' },
+      { key: 'bedding_pillow', text: '枕头', emoji: '🛏️' },
+      // 书籍类（4种）
+      { key: 'book_textbook', text: '教材', emoji: '📚' },
+      { key: 'book_novel', text: '小说', emoji: '📖' },
+      { key: 'book_exam', text: '考研/四六级', emoji: '📝' },
+      // 代步类（3种）
+      { key: 'bike_bicycle', text: '自行车', emoji: '🚲' },
+      { key: 'bike_ebike', text: '电瓶车', emoji: '🛵' },
+      { key: 'bike_skateboard', text: '滑板', emoji: '🛹' },
+      // 小电子类（10种，独立定价）
+      { key: 'elec_mouse', text: '鼠标', emoji: '🖱️' },
+      { key: 'elec_keyboard', text: '键盘', emoji: '⌨️' },
+      { key: 'elec_earphone', text: '耳机', emoji: '🎧' },
+      { key: 'elec_upan', text: 'U盘/硬盘', emoji: '💾' },
+      { key: 'elec_powerbank', text: '充电宝', emoji: '🔋' },
+      { key: 'elec_charger', text: '充电器/数据线', emoji: '🔌' },
+      { key: 'elec_lamp', text: '台灯', emoji: '💡' },
+      { key: 'elec_fan', text: '风扇', emoji: '🌀' },
+      { key: 'elec_shaver', text: '剃须刀', emoji: '🪒' },
+      { key: 'elec_toothbrush', text: '电动牙刷', emoji: '🪥' },
+      // 大电子类（4种，独立定价）
+      { key: 'elec_phone', text: '手机', emoji: '📱' },
+      { key: 'elec_tablet', text: '平板', emoji: '📱' },
+      { key: 'elec_laptop', text: '笔记本', emoji: '💻' },
+      { key: 'elec_monitor', text: '显示器', emoji: '🖥️' },
+      // 日用品类（6种）
+      { key: 'daily_hualushui', text: '花露水', emoji: '🧴' },
+      { key: 'daily_washing', text: '洗衣液', emoji: '🧴' },
+      { key: 'daily_hanger', text: '衣架', emoji: '👚' },
+      { key: 'daily_kettle', text: '水壶', emoji: '🫖' },
+      { key: 'daily_mirror', text: '镜子', emoji: '🪞' },
+      { key: 'daily_storage', text: '收纳', emoji: '📦' },
+      // 其他
       { key: 'other', text: '其他', emoji: '📦' }
     ],
     conditions: [
@@ -114,15 +146,16 @@ Page({
   /**
    * 启动AI估价
    * 对接云函数 agentFn.valuate
-   * 能力：RAG检索价格台账 + 历史成交价统计 + 大模型综合定价
-   * 若有上传图片，先上传第一张到云存储供视觉模型识别新旧程度
+   * 方案：联网搜索新品市场价 + 规则化折旧 + 历史成交价校准
+   * 不依赖大模型 API Key，价格真实可靠
+   * 上传的图片为卖家实拍原图，云函数不篡改
    */
   async startEstimate() {
     this.setData({ estimating: true })
     const { category, condition, title, description, images } = this.data
 
     try {
-      // 若有图片，先上传第一张到云存储供视觉模型识别
+      // 若有图片，先上传第一张到云存储（用于发布时复用，估价本身基于规则折旧）
       let imageFileId = ''
       if (images.length > 0) {
         try {
@@ -133,7 +166,7 @@ Page({
         }
       }
 
-      // 调用AI估价云函数
+      // 调用AI估价云函数（联网搜索+规则折旧）
       const result = await callFn('agentFn', 'valuate', {
         title,
         category,
@@ -148,27 +181,35 @@ Page({
         lowPrice: String(result.lowPrice),
         highPrice: String(result.highPrice),
         finalPrice: String(result.suggestPrice),
-        analysisText: result.analysisText || `基于${result.historyCount || 0}条历史成交数据，建议售价¥${result.suggestPrice}。`
+        analysisText: result.analysisText || `基于新品市场价×折旧率计算，建议售价¥${result.suggestPrice}。`
       })
     } catch (err) {
       console.error('AI估价失败：', err)
-      // 兜底：基于规则化价格表估算
-      const priceMap = {
-        bedding: { new: 80, nine: 50, old: 25 },
-        book: { new: 25, nine: 12, old: 5 },
-        bike: { new: 200, nine: 120, old: 60 },
-        daily: { new: 35, nine: 18, old: 8 },
-        electronic: { new: 300, nine: 180, old: 90 },
-        other: { new: 50, nine: 25, old: 10 }
+      // 兜底：基于细分分类价格表估算（云函数完全不可用时才走这里）
+      // 键值与云函数 CATEGORY_NEW_PRICE 完全对应
+      const subPriceMap = {
+        bedding_quilt: 100, bedding_pad: 150, bedding_sheet: 50, bedding_pillow: 40,
+        book_textbook: 25, book_novel: 20, book_exam: 40,
+        bike_bicycle: 350, bike_ebike: 1500, bike_skateboard: 200,
+        elec_mouse: 60, elec_keyboard: 120, elec_earphone: 70, elec_upan: 100,
+        elec_powerbank: 80, elec_charger: 40, elec_lamp: 60, elec_fan: 60,
+        elec_shaver: 80, elec_toothbrush: 100,
+        elec_phone: 1500, elec_tablet: 1800, elec_laptop: 3500, elec_monitor: 800,
+        daily_hualushui: 18, daily_washing: 25, daily_hanger: 12,
+        daily_kettle: 30, daily_mirror: 20, daily_storage: 30,
+        other: 40
       }
-      const base = (priceMap[category] || priceMap.other)[condition] || 30
+      const baseNew = subPriceMap[category] || 40
+      // 折旧系数（与云函数一致）
+      const depMap = { new: 0.78, nine: 0.48, old: 0.28 }
+      const base = Math.round(baseNew * (depMap[condition] || 0.48))
       this.setData({
         estimating: false,
         suggestPrice: String(base),
-        lowPrice: String(Math.round(base * 0.8)),
-        highPrice: String(Math.round(base * 1.2)),
+        lowPrice: String(Math.round(base * 0.85)),
+        highPrice: String(Math.round(base * 1.15)),
         finalPrice: String(base),
-        analysisText: 'AI估价暂不可用，已按分类均价给出参考价，您可自行调整。'
+        analysisText: '网络异常，已按物品类型+成色折旧给出参考价，您可自行调整。'
       })
     }
   },

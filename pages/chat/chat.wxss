@@ -301,14 +301,4 @@
   margin-top: 12rpx;
 }
 
-/* ========== 录音中按钮状态 ========== */
-.tool-btn.recording {
-  background: #FFF1F0;
-  border-radius: 50%;
-  animation: pulse 1.2s infinite;
-}
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}

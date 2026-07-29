@@ -68,6 +68,7 @@ Page({
 
   onShow() {
     this.loadDashboardData()
+    getApp().updateUnreadCount()
   },
 
   /**

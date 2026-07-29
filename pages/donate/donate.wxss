@@ -1,108 +1,226 @@
-/* pages/donate/donate.wxss - 公益募捐专属样式（橙色点缀） */
+/* pages/donate/donate.wxss - 公益募捐艺术风格样式（暖阳橙主色调） */
 
 .donate-page {
-  padding-bottom: 40rpx;
+  padding: 0 0 40rpx;
+  min-height: 100vh;
 }
 
-/* ========== 公益Banner ========== */
+/* ========== 公益Banner - 升级为高级渐变质感 ========== */
 .donate-banner {
   margin: 24rpx;
-  border-radius: 20rpx;
+  border-radius: 36rpx;
   overflow: hidden;
-  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  background: linear-gradient(135deg, #D46B08 0%, #FA8C16 20%, #FF9F40 50%, #FFB266 75%, #FFC78F 100%);
+  box-shadow: 
+    0 20rpx 56rpx rgba(255, 159, 64, 0.35), 
+    0 8rpx 24rpx rgba(255, 159, 64, 0.2),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.donate-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+}
+
+.donate-banner::after {
+  content: '';
+  position: absolute;
+  top: -60rpx;
+  right: -60rpx;
+  width: 280rpx;
+  height: 280rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.donate-banner .deco-circle {
+  content: '';
+  position: absolute;
+  bottom: -40rpx;
+  left: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
 }
 
 .banner-content {
-  padding: 40rpx 32rpx;
+  padding: 48rpx 40rpx 40rpx;
   color: #FFFFFF;
+  position: relative;
+  z-index: 1;
 }
 
 .banner-title {
-  font-size: 36rpx;
-  font-weight: 600;
+  font-size: 44rpx;
+  font-weight: 800;
   display: block;
+  letter-spacing: 2rpx;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
 }
 
 .banner-desc {
-  font-size: 24rpx;
-  opacity: 0.9;
-  margin-top: 8rpx;
+  font-size: 26rpx;
+  opacity: 0.95;
+  margin-top: 12rpx;
   display: block;
+  font-weight: 300;
+  letter-spacing: 1rpx;
 }
 
 .banner-stats {
   display: flex;
   justify-content: space-between;
-  margin-top: 32rpx;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 16rpx;
-  padding: 20rpx;
+  margin-top: 40rpx;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+  border-radius: 24rpx;
+  padding: 28rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
 }
 
 .banner-stat {
   text-align: center;
   flex: 1;
+  position: relative;
+}
+
+.banner-stat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .stat-num {
-  font-size: 32rpx;
-  font-weight: 700;
+  font-size: 40rpx;
+  font-weight: 800;
   display: block;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
 .stat-label {
   font-size: 22rpx;
-  opacity: 0.9;
+  opacity: 0.92;
   display: block;
-  margin-top: 4rpx;
+  margin-top: 8rpx;
+  font-weight: 300;
+  letter-spacing: 1rpx;
 }
 
-/* ========== 捐赠入口卡片 ========== */
+/* ========== 捐赠入口卡片 - 升级为毛玻璃质感 ========== */
 .donate-action {
-  margin: 0 24rpx 24rpx;
+  margin: 0 24rpx 28rpx;
+  padding: 36rpx 32rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 230, 0.8) 100%);
+  backdrop-filter: blur(30rpx) saturate(180%);
+  -webkit-backdrop-filter: blur(30rpx) saturate(180%);
+  border-radius: 32rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-shadow: 
+    0 12rpx 40rpx rgba(255, 159, 64, 0.12), 
+    0 2rpx 16rpx rgba(0, 0, 0, 0.03),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.donate-action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(255, 159, 64, 0.3), transparent);
+}
+
+.donate-action:active {
+  transform: translateY(-4rpx) scale(0.995);
+  box-shadow: 
+    0 20rpx 56rpx rgba(255, 159, 64, 0.18), 
+    0 4rpx 20rpx rgba(0, 0, 0, 0.05);
 }
 
 .action-title {
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 34rpx;
+  font-weight: 700;
   display: block;
+  color: #1F2329;
+  letter-spacing: 1rpx;
 }
 
 .action-desc {
   font-size: 24rpx;
-  color: #8C8C8C;
-  margin-top: 8rpx;
+  color: #8F959E;
+  margin-top: 10rpx;
   display: block;
+  font-weight: 300;
 }
 
 /* ========== 通用Section ========== */
 .section {
-  margin: 0 24rpx 24rpx;
+  margin: 0 24rpx 28rpx;
 }
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .section-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 20rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  color: #1F2329;
+  letter-spacing: 1rpx;
+}
+
+.section-title::before {
+  content: '';
+  width: 10rpx;
+  height: 36rpx;
+  background: linear-gradient(180deg, #FF9F40, #FFC580);
+  border-radius: 5rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 159, 64, 0.3);
 }
 
 .section-more {
-  font-size: 24rpx;
-  color: #8C8C8C;
+  font-size: 26rpx;
+  color: #8F959E;
+  font-weight: 400;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  transition: all 0.2s ease;
 }
 
-/* ========== 物资类型 ========== */
+.section-more:active {
+  background: rgba(255, 247, 230, 0.9);
+  color: #FF9F40;
+}
+
+/* ========== 物资类型 - 升级为卡片网格 ========== */
 .type-grid {
   display: flex;
   flex-wrap: wrap;
@@ -111,43 +229,96 @@
 
 .type-item {
   width: 48%;
-  background: #FFFFFF;
-  border-radius: 16rpx;
-  padding: 24rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border-radius: 28rpx;
+  padding: 36rpx 28rpx;
   margin-bottom: 20rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  box-shadow: 
+    0 12rpx 36rpx rgba(255, 159, 64, 0.08), 
+    0 2rpx 12rpx rgba(0, 0, 0, 0.03),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.type-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(255, 159, 64, 0.15), transparent);
+}
+
+.type-item:active {
+  transform: translateY(-6rpx) scale(0.97);
+  box-shadow: 
+    0 20rpx 48rpx rgba(255, 159, 64, 0.15), 
+    0 4rpx 16rpx rgba(0, 0, 0, 0.05);
 }
 
 .type-icon {
-  width: 88rpx;
-  height: 88rpx;
+  width: 112rpx;
+  height: 112rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40rpx;
-  margin-bottom: 12rpx;
+  font-size: 52rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 159, 64, 0.2);
+  position: relative;
+}
+
+.type-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 159, 64, 0.15);
 }
 
 .type-text {
-  font-size: 28rpx;
-  font-weight: 500;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2329;
+  letter-spacing: 0.5rpx;
 }
 
 .type-desc {
   font-size: 22rpx;
-  color: #8C8C8C;
-  margin-top: 4rpx;
+  color: #8F959E;
+  margin-top: 8rpx;
+  font-weight: 300;
 }
 
-/* ========== 收纳点 ========== */
+/* ========== 收纳点卡片 ========== */
 .point-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid rgba(240, 240, 240, 0.5);
+  transition: all 0.2s ease;
+}
+
+.point-item:last-child {
+  border-bottom: none;
+}
+
+.point-item:active {
+  background: rgba(255, 247, 230, 0.4);
+  margin: 0 -24rpx;
+  padding: 28rpx 24rpx;
+  border-radius: 16rpx;
 }
 
 .point-info {
@@ -155,23 +326,26 @@
 }
 
 .point-name {
-  font-size: 28rpx;
-  font-weight: 500;
+  font-size: 30rpx;
+  font-weight: 600;
   display: block;
+  color: #1F2329;
 }
 
 .point-addr {
   font-size: 24rpx;
-  color: #595959;
+  color: #646A73;
   margin-top: 8rpx;
   display: block;
+  font-weight: 300;
 }
 
 .point-time {
   font-size: 22rpx;
-  color: #8C8C8C;
-  margin-top: 4rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
   display: block;
+  font-weight: 300;
 }
 
 .point-status {
@@ -183,18 +357,27 @@
 }
 
 .point-load {
-  font-size: 22rpx;
-  color: #8C8C8C;
+  font-size: 24rpx;
+  color: #FF9F40;
+  font-weight: 500;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+  border-radius: 12rpx;
 }
 
-/* ========== 捐赠流程 ========== */
+/* ========== 捐赠流程 - 升级为时间线风格 ========== */
 .flow-steps {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #FFFFFF;
-  border-radius: 16rpx;
-  padding: 24rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 230, 0.7) 100%);
+  backdrop-filter: blur(20rpx);
+  border-radius: 28rpx;
+  padding: 36rpx 28rpx;
+  box-shadow: 
+    0 8rpx 28rpx rgba(255, 159, 64, 0.08),
+    inset 0 1rpx 0 rgba(255, 255, 255, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
 }
 
 .flow-step {
@@ -205,44 +388,67 @@
 }
 
 .step-num {
-  width: 56rpx;
-  height: 56rpx;
+  width: 68rpx;
+  height: 68rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FF9F40 0%, #FFB266 100%);
+  background: linear-gradient(135deg, #D46B08 0%, #FA8C16 30%, #FF9F40 70%, #FFC580 100%);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28rpx;
-  font-weight: 600;
-  margin-bottom: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+  box-shadow: 
+    0 8rpx 20rpx rgba(255, 159, 64, 0.35),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
 }
 
 .step-text {
   font-size: 22rpx;
-  color: #595959;
+  color: #646A73;
   text-align: center;
+  font-weight: 400;
+  letter-spacing: 0.5rpx;
 }
 
 .flow-arrow {
-  color: #D9D9D9;
+  color: #FFD591;
   font-size: 28rpx;
+  margin: 0 8rpx;
+  margin-top: -24rpx;
 }
 
-/* ========== 我的捐赠 ========== */
+/* ========== 我的捐赠入口 ========== */
 .my-donate {
   margin: 0 24rpx;
+  padding: 32rpx 28rpx;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 230, 0.8) 100%);
+  backdrop-filter: blur(20rpx);
+  border-radius: 28rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 8rpx 28rpx rgba(255, 159, 64, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.my-donate:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 36rpx rgba(255, 159, 64, 0.15);
 }
 
 .my-donate-text {
   font-size: 30rpx;
-  font-weight: 500;
+  font-weight: 600;
+  color: #1F2329;
 }
 
 .my-donate-arrow {
-  color: #8C8C8C;
-  font-size: 32rpx;
+  color: #FF9F40;
+  font-size: 36rpx;
+  font-weight: 300;
 }

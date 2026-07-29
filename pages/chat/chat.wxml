@@ -10,10 +10,6 @@
       <text class="ability-icon">📷</text>
       <text class="ability-text">图片估价</text>
     </view>
-    <view class="ability-item">
-      <text class="ability-icon">🎙️</text>
-      <text class="ability-text">语音咨询</text>
-    </view>
   </view>
 
   <!-- 对话消息列表 -->
@@ -25,7 +21,7 @@
         <text class="msg-text">你好，我是闲益互通AI助手～我可以帮你：</text>
         <view class="msg-suggestions">
           <view class="suggestion-item" bindtap="onSuggestionTap" data-text="我想发布一床毕业被褥，请告诉我流程">📦 发布闲置</view>
-          <view class="suggestion-item" bindtap="onSuggestionTap" data-text="九成新棉被大概能卖多少钱">💰 智能估价</view>
+          <view class="suggestion-item" bindtap="onSuggestionTap" data-text="九成新的鼠标大概能卖多少钱">💰 智能估价</view>
           <view class="suggestion-item" bindtap="onSuggestionTap" data-text="我累计捐赠了多少物资">📊 公益查询</view>
           <view class="suggestion-item" bindtap="onSuggestionTap" data-text="最新一批公益物资到哪了">🚚 物流溯源</view>
         </view>
@@ -42,16 +38,6 @@
         <image wx:if="{{item.type === 'image'}}" class="msg-image" src="{{item.content}}" mode="widthFix" />
         <!-- 文本消息 -->
         <text wx:else class="msg-text">{{item.content}}</text>
-
-        <!-- 工具调用标记（Function Calling 可视化） -->
-        <view class="tool-called" wx:if="{{item.toolCalled && item.toolCalled.length > 0}}">
-          <view class="tool-title">🔧 调用工具：</view>
-          <view class="tool-list">
-            <view class="tool-tag" wx:for="{{item.toolCalled}}" wx:key="name" wx:for-item="tool">
-              <text class="tool-name">{{tool.name}}</text>
-            </view>
-          </view>
-        </view>
 
         <!-- RAG知识来源标记 -->
         <view class="rag-source" wx:if="{{item.ragUsed}}">
@@ -98,12 +84,13 @@
   <!-- 底部输入区 -->
   <view class="input-area safe-bottom">
     <view class="input-tools">
-      <view class="tool-btn {{recording ? 'recording' : ''}}" bindtap="onVoiceInput">🎙️</view>
       <view class="tool-btn" bindtap="onChooseImage">📷</view>
     </view>
     <view class="input-box">
-      <input class="input-field" placeholder="{{recording ? '录音中...' : '输入您的问题...'}}" value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" adjust-position="{{true}}" disabled="{{recording}}" />
+      <input class="input-field" placeholder="输入您的问题..." value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" adjust-position="{{true}}" />
     </view>
     <view class="send-btn {{inputText ? 'send-btn-active' : ''}}" bindtap="onSend">发送</view>
   </view>
 </view>
+
+<ai-pet />

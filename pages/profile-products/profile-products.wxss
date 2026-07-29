@@ -2,59 +2,118 @@
 
 .my-products-page {
   padding: 24rpx;
-  padding-bottom: 200rpx;
+  padding-bottom: 240rpx;
+  min-height: 100vh;
+  background: linear-gradient(165deg, #F0F9EB 0%, #FFFEFA 35%, #FFF9F0 70%, #F6FFED 100%);
+  position: relative;
+  overflow: hidden;
 }
 
+/* 背景装饰光晕 */
+.my-products-page::before {
+  content: '';
+  position: absolute;
+  top: -160rpx;
+  left: -120rpx;
+  width: 440rpx;
+  height: 440rpx;
+  background: radial-gradient(circle, rgba(82, 196, 26, 0.16) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.my-products-page::after {
+  content: '';
+  position: absolute;
+  bottom: 80rpx;
+  right: -160rpx;
+  width: 420rpx;
+  height: 420rpx;
+  background: radial-gradient(circle, rgba(255, 159, 64, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ========== 状态Tab ========== */
 .status-tabs {
   white-space: nowrap;
   padding: 16rpx 0;
-  margin-bottom: 16rpx;
+  margin-bottom: 20rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .status-item {
   display: inline-block;
-  padding: 8rpx 24rpx;
+  padding: 12rpx 32rpx;
   margin-right: 16rpx;
-  background: #FFFFFF;
-  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20rpx);
+  border-radius: 36rpx;
   font-size: 24rpx;
   color: #595959;
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .status-item.active {
-  background: #F0F9EB;
-  color: #52C41A;
-  font-weight: 500;
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 50%, #73D13D 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow:
+    0 6rpx 18rpx rgba(82, 196, 26, 0.35),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
 }
 
+/* ========== 商品列表 ========== */
 .product-list {
   padding-top: 8rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .product-item {
   display: flex;
-  background: #FFFFFF;
-  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24rpx);
+  border-radius: 28rpx;
   overflow: hidden;
-  margin-bottom: 20rpx;
-  padding: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  box-shadow:
+    0 10rpx 32rpx rgba(0, 0, 0, 0.06),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-item:active {
+  transform: scale(0.98);
+  box-shadow:
+    0 6rpx 20rpx rgba(0, 0, 0, 0.08),
+    0 2rpx 6rpx rgba(0, 0, 0, 0.04);
 }
 
 .product-img {
   width: 180rpx;
   height: 180rpx;
-  border-radius: 12rpx;
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 80rpx;
   flex-shrink: 0;
+  background: linear-gradient(135deg, #F0F9EB 0%, #D9F7BE 100%);
+  box-shadow:
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2rpx 0 rgba(0, 0, 0, 0.04);
 }
 
 .product-info {
   flex: 1;
-  margin-left: 20rpx;
+  margin-left: 24rpx;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -63,10 +122,13 @@
 
 .product-title {
   font-size: 28rpx;
+  color: #262626;
+  font-weight: 500;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  line-height: 1.4;
 }
 
 .product-meta {
@@ -85,12 +147,26 @@
 
 .product-status {
   font-size: 22rpx;
-  font-weight: 500;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  letter-spacing: 0.5rpx;
 }
 
-.product-status.on_sale { color: #52C41A; }
-.product-status.sold { color: #8C8C8C; }
-.product-status.off_shelf { color: #FAAD14; }
+.product-status.on_sale {
+  color: #389E0D;
+  background: linear-gradient(135deg, #F0F9EB 0%, #D9F7BE 100%);
+}
+
+.product-status.sold {
+  color: #8C8C8C;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+}
+
+.product-status.off_shelf {
+  color: #D46B08;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+}
 
 .product-ops {
   display: flex;
@@ -98,26 +174,71 @@
 }
 
 .op-btn {
-  padding: 6rpx 20rpx;
+  padding: 8rpx 24rpx;
   border: 2rpx solid #D9D9D9;
-  border-radius: 24rpx;
+  border-radius: 28rpx;
   font-size: 22rpx;
   color: #595959;
+  background: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s;
 }
 
+.op-btn:active {
+  transform: scale(0.94);
+}
+
+/* 撤销按钮红色警示样式 */
+.op-btn-danger {
+  border-color: #FF4D4F;
+  color: #FF4D4F;
+  background: rgba(255, 77, 79, 0.06);
+}
+
+/* ========== 浮动发布按钮 ========== */
 .fab-btn {
   position: fixed;
-  right: 32rpx;
-  bottom: 80rpx;
-  width: 120rpx;
-  height: 120rpx;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 128rpx;
+  height: 128rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  background: linear-gradient(135deg, #389E0D 0%, #52C41A 40%, #73D13D 70%, #95DE64 100%);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 26rpx;
-  font-weight: 500;
-  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.4);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  box-shadow:
+    0 16rpx 40rpx rgba(82, 196, 26, 0.5),
+    0 6rpx 16rpx rgba(82, 196, 26, 0.3),
+    inset 0 4rpx 0 rgba(255, 255, 255, 0.4),
+    inset 0 -4rpx 0 rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  animation: fabPulse 3s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+
+.fab-btn:active {
+  transform: scale(0.92);
+}
+
+@keyframes fabPulse {
+  0%, 100% {
+    box-shadow:
+      0 16rpx 40rpx rgba(82, 196, 26, 0.5),
+      0 6rpx 16rpx rgba(82, 196, 26, 0.3),
+      0 0 0 0 rgba(82, 196, 26, 0.4),
+      inset 0 4rpx 0 rgba(255, 255, 255, 0.4),
+      inset 0 -4rpx 0 rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 16rpx 40rpx rgba(82, 196, 26, 0.5),
+      0 6rpx 16rpx rgba(82, 196, 26, 0.3),
+      0 0 0 20rpx rgba(82, 196, 26, 0),
+      inset 0 4rpx 0 rgba(255, 255, 255, 0.4),
+      inset 0 -4rpx 0 rgba(0, 0, 0, 0.1);
+  }
 }

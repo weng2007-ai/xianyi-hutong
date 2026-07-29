@@ -20,7 +20,9 @@ App({
     // 系统信息（状态栏高度等，用于自定义导航）
     systemInfo: null,
     // 安全区域信息
-    safeArea: null
+    safeArea: null,
+    // 消息未读总数（系统通知 + 私信）
+    totalUnread: 0
   },
 
   /**
@@ -105,7 +107,46 @@ App({
   logout() {
     this.globalData.userInfo = null
     this.globalData.token = null
+    this.globalData.totalUnread = 0
     wx.removeStorageSync('userInfo')
     wx.removeStorageSync('token')
+    this.updateTabBarBadge()
+  },
+
+  /**
+   * 获取消息未读总数并更新tabBar角标
+   * 在各tabBar页面onShow时调用
+   */
+  async updateUnreadCount() {
+    if (!this.checkLogin()) {
+      this.globalData.totalUnread = 0
+      this.updateTabBarBadge()
+      return
+    }
+    try {
+      const { callFn } = require('./utils/cloud.js')
+      const [sysResult, chatResult] = await Promise.all([
+        callFn('msgFn', 'getUnreadCount', {}, { showLoading: false }),
+        callFn('msgFn', 'getPrivateUnreadCount', {}, { showLoading: false })
+      ])
+      const total = (sysResult.count || 0) + (chatResult.count || 0)
+      this.globalData.totalUnread = total
+      this.updateTabBarBadge()
+    } catch (err) {
+      console.error('获取未读数失败：', err)
+    }
+  },
+
+  /**
+   * 更新"我的"tabBar角标
+   * @param {number} index tabBar索引，默认4（我的）
+   */
+  updateTabBarBadge(index = 4) {
+    const count = this.globalData.totalUnread || 0
+    if (count > 0) {
+      wx.setTabBarBadge({ index, text: String(count > 99 ? '99+' : count) })
+    } else {
+      wx.removeTabBarBadge({ index })
+    }
   }
 })

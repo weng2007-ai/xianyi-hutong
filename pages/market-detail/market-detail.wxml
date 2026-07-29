@@ -1,9 +1,14 @@
 <!--pages/market-detail/market-detail.wxml-->
 <view class="detail-page" wx:if="{{product}}">
-  <!-- 商品图片轮播 -->
+  <!-- 商品图片轮播：优先显示云存储图片，加载失败/无图时回退到分类emoji占位 -->
   <swiper class="img-swiper" indicator-dots circular>
-    <swiper-item wx:for="{{product.images}}" wx:key="*this">
-      <view class="img-item" style="background:{{product.placeholderColor}}">{{product.emoji}}</view>
+    <block wx:if="{{product.images.length > 0 && !product.imageError}}">
+      <swiper-item wx:for="{{product.images}}" wx:key="*this">
+        <image class="img-item" src="{{item}}" mode="aspectFill" binderror="onDetailImageError" />
+      </swiper-item>
+    </block>
+    <swiper-item wx:else>
+      <view class="img-item img-item-placeholder" style="background:{{product.placeholderColor}}">{{product.emoji}}</view>
     </swiper-item>
   </swiper>
 
@@ -49,9 +54,9 @@
 
   <!-- 底部操作栏 -->
   <view class="action-bar safe-bottom">
-    <view class="action-icon" bindtap="goChat">
-      <text class="action-icon-emoji">🤖</text>
-      <text class="action-icon-text">AI咨询</text>
+    <view class="action-icon" bindtap="onContactSeller">
+      <text class="action-icon-emoji">💬</text>
+      <text class="action-icon-text">联系卖家</text>
     </view>
     <view class="action-icon" bindtap="onFavorite">
       <text class="action-icon-emoji">{{isFavorite ? '❤️' : '🤍'}}</text>
@@ -117,3 +122,5 @@
   <text class="empty-state-text">商品不存在或已下架</text>
   <view class="btn-outline mt-24" bindtap="goBack">返回市集</view>
 </view>
+
+<ai-pet />

@@ -119,6 +119,39 @@ Page({
   },
 
   /**
+   * 撤销发布（一键撤回，卖家反悔专用）
+   * 与下架的区别：直接删除商品 + 自动取消关联订单 + 退款
+   * 对接云函数 tradeFn.revokeProduct
+   */
+  onRevoke(e) {
+    const id = e.currentTarget.dataset.id
+    const title = e.currentTarget.dataset.title || ''
+    wx.showModal({
+      title: '撤销发布',
+      content: `确定撤销"${title}"吗？\n\n撤销后商品将立即下线删除${'\n'}若有买家已下单将自动取消并退款`,
+      confirmText: '确认撤销',
+      confirmColor: '#FF4D4F',
+      success: async (res) => {
+        if (res.confirm) {
+          try {
+            const result = await callFn('tradeFn', 'revokeProduct', {
+              productId: id,
+              reason: '卖家主动撤销'
+            }, {
+              showLoading: true, loadingText: '撤销中...'
+            })
+            wx.showToast({ title: result.message || '已撤销', icon: 'success', duration: 2000 })
+            this.loadProducts()
+          } catch (err) {
+            console.error('撤销失败：', err)
+            wx.showToast({ title: err.message || '撤销失败', icon: 'none' })
+          }
+        }
+      }
+    })
+  },
+
+  /**
    * 重新上架
    * 对接云函数 tradeFn.reshelf
    */

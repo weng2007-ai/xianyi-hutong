@@ -6,14 +6,51 @@ const { callFn } = require('../../utils/cloud.js')
 const { categoryText, conditionText, formatTime, formatMoney } = require('../../utils/format.js')
 
 /**
- * 分类→emoji/占位色映射
+ * 分类→emoji/占位色映射（全细分类）
  */
 const CATEGORY_STYLE = {
+  // 床品类
   bedding: { emoji: '🛏️', color: '#F0F9EB' },
+  bedding_quilt: { emoji: '🛏️', color: '#F0F9EB' },
+  bedding_pad: { emoji: '🛏️', color: '#F0F9EB' },
+  bedding_sheet: { emoji: '🛏️', color: '#F0F9EB' },
+  bedding_pillow: { emoji: '🛏️', color: '#F0F9EB' },
+  // 书籍类
   book: { emoji: '📚', color: '#FFF7E6' },
+  book_textbook: { emoji: '📚', color: '#FFF7E6' },
+  book_novel: { emoji: '📖', color: '#FFF7E6' },
+  book_exam: { emoji: '📝', color: '#FFF7E6' },
+  // 代步类
   bike: { emoji: '🚲', color: '#F0F9EB' },
-  daily: { emoji: '🧴', color: '#FFF7E6' },
+  bike_bicycle: { emoji: '🚲', color: '#F0F9EB' },
+  bike_ebike: { emoji: '🛵', color: '#F0F9EB' },
+  bike_skateboard: { emoji: '🛹', color: '#F0F9EB' },
+  // 小电子类
   electronic: { emoji: '💻', color: '#F0F9EB' },
+  elec_mouse: { emoji: '🖱️', color: '#F0F9EB' },
+  elec_keyboard: { emoji: '⌨️', color: '#F0F9EB' },
+  elec_earphone: { emoji: '🎧', color: '#F0F9EB' },
+  elec_upan: { emoji: '💾', color: '#F0F9EB' },
+  elec_powerbank: { emoji: '🔋', color: '#F0F9EB' },
+  elec_charger: { emoji: '🔌', color: '#F0F9EB' },
+  elec_lamp: { emoji: '💡', color: '#F0F9EB' },
+  elec_fan: { emoji: '🌀', color: '#F0F9EB' },
+  elec_shaver: { emoji: '🪒', color: '#F0F9EB' },
+  elec_toothbrush: { emoji: '🪥', color: '#F0F9EB' },
+  // 大电子类
+  elec_phone: { emoji: '📱', color: '#F0F9EB' },
+  elec_tablet: { emoji: '📱', color: '#F0F9EB' },
+  elec_laptop: { emoji: '💻', color: '#F0F9EB' },
+  elec_monitor: { emoji: '🖥️', color: '#F0F9EB' },
+  // 日用品类
+  daily: { emoji: '🧴', color: '#FFF7E6' },
+  daily_hualushui: { emoji: '🧴', color: '#FFF7E6' },
+  daily_washing: { emoji: '🧴', color: '#FFF7E6' },
+  daily_hanger: { emoji: '👚', color: '#FFF7E6' },
+  daily_kettle: { emoji: '🫖', color: '#FFF7E6' },
+  daily_mirror: { emoji: '🪞', color: '#FFF7E6' },
+  daily_storage: { emoji: '📦', color: '#FFF7E6' },
+  // 其他
   clothes: { emoji: '👕', color: '#FFF7E6' },
   other: { emoji: '📦', color: '#F5F5F5' }
 }
@@ -32,7 +69,7 @@ Page({
     isFavorite: false,
     // 下单弹窗
     showOrderModal: false,
-    locationOptions: ['学生宿舍A区', '学生宿舍B区', '教学楼一楼大厅', '食堂门口'],
+    locationOptions: ['学生宿舍A区', '学生宿舍B区', '学生宿舍C区', '学生宿舍D区', '学生宿舍E区', '教学楼一楼大厅', '食堂门口', '校门口'],
     locationIndex: 0,
     today: '',
     meetDate: '',
@@ -75,21 +112,26 @@ Page({
       const result = await callFn('tradeFn', 'getProductDetail', { productId: id }, { showLoading: false })
       const { product, seller, myOrder } = result
       const style = CATEGORY_STYLE[product.category] || CATEGORY_STYLE.other
+      const images = product.images || []
+      const hasImages = images.length > 0
 
       // 数据库字段→前端展示字段映射
+      // 微信小程序<image>原生支持cloud:// fileID，无需手动转换
       const formatted = {
         ...product,
-        price: product.price != null ? product.price.toFixed(2) : '0.00',
-        suggestPrice: product.suggestPrice != null ? product.suggestPrice.toFixed(2) : '',
+        price: product.price != null ? Number(product.price).toFixed(2) : '0.00',
+        suggestPrice: product.suggestPrice != null ? Number(product.suggestPrice).toFixed(2) : '',
         categoryText: product.categoryText || categoryText(product.category),
         conditionText: conditionText(product.condition),
         sellerName: seller ? seller.name : (product.sellerName || '卖家'),
+        sellerOpenid: seller ? seller._openid : product._openid,
         sellerCredit: seller ? seller.creditScore : 100,
         createTimeText: formatTime(product.createTime),
         emoji: style.emoji,
         placeholderColor: style.color,
-        coverImage: (product.images && product.images.length > 0) ? product.images[0] : '',
-        images: product.images || []
+        imageError: !hasImages,
+        coverImage: hasImages ? images[0] : '',
+        images: images
       }
 
       this.setData({
@@ -103,6 +145,13 @@ Page({
       console.error('加载商品详情失败：', err)
       this.setData({ loading: false })
     }
+  },
+
+  /**
+   * 详情页图片加载失败，回退显示emoji
+   */
+  onDetailImageError() {
+    this.setData({ 'product.imageError': true })
   },
 
   /**
@@ -121,7 +170,30 @@ Page({
 
   // ========== 操作方法 ==========
   onContactSeller() {
-    wx.showToast({ title: '请通过线下自提交易', icon: 'none' })
+    const app = getApp()
+    if (!app.checkLogin()) {
+      wx.showToast({ title: '请先登录', icon: 'none' })
+      setTimeout(() => app.navigateToLogin('/pages/market/market'), 1000)
+      return
+    }
+    const { product } = this.data
+    if (!product) {
+      wx.showToast({ title: '商品信息不存在', icon: 'none' })
+      return
+    }
+    const sellerOpenid = product.sellerOpenid || product._openid
+    if (!sellerOpenid) {
+      wx.showToast({ title: '卖家信息不存在', icon: 'none' })
+      return
+    }
+    // 不能联系自己
+    if (sellerOpenid === app.globalData.openid) {
+      wx.showToast({ title: '这是您自己发布的商品', icon: 'none' })
+      return
+    }
+    wx.navigateTo({
+      url: `/pages/profile-messages/chat?peerOpenid=${sellerOpenid}&productId=${product._id}&peerName=${encodeURIComponent(product.sellerName || '卖家')}`
+    })
   },
 
   onFavorite() {

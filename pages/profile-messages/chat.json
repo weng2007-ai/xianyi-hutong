@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "私信",
+  "usingComponents": {
+    "ai-pet": "/components/ai-pet/ai-pet"
+  }
+}

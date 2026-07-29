@@ -28,6 +28,7 @@ Page({
   onShow() {
     this.loadStats()
     this.loadPoints()
+    getApp().updateUnreadCount()
   },
 
   /**

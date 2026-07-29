@@ -114,3 +114,5 @@
     <view class="empty-btn" bindtap="goDonate">立即捐赠</view>
   </view>
 </view>
+
+<ai-pet />

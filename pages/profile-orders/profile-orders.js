@@ -1,7 +1,7 @@
 /**
  * 我的订单逻辑
  * 买家/卖家双视角 + 状态筛选
- * 对接云函数 tradeFn.listMyOrders / payOrder / confirmReceived / cancelOrder
+ * 对接云函数 tradeFn.listMyOrders / payOrder / confirmReceived / cancelOrder / reviewOrder
  */
 const { callFn } = require('../../utils/cloud.js')
 const { orderStatusText, formatTime, formatMoney, categoryText } = require('../../utils/format.js')
@@ -58,8 +58,6 @@ Page({
 
       // 数据库字段→前端展示字段映射
       const list = (result.list || []).map(order => {
-        // 从 productTitle 反推分类emoji（订单表未冗余category）
-        // 简化：默认 other emoji
         const emoji = CATEGORY_EMOJI.other
         return {
           ...order,
@@ -70,7 +68,8 @@ Page({
           createTimeText: formatTime(order.createTime),
           meetTime: order.meetTime ? formatTime(order.meetTime, 'YYYY-MM-DD') : '',
           emoji,
-          placeholderColor: '#F0F9EB'
+          placeholderColor: '#F0F9EB',
+          isReviewed: !!order.reviewId
         }
       })
 
@@ -169,9 +168,15 @@ Page({
   },
 
   /**
-   * 评价（功能预留）
+   * 评价（跳转到评价页面）
    */
   onReview(e) {
-    wx.showToast({ title: '评价功能开发中', icon: 'none' })
+    const id = e.currentTarget.dataset.id
+    const order = this.data.orderList.find(o => o._id === id)
+    if (order && order.isReviewed) {
+      wx.showToast({ title: '您已评价过该订单', icon: 'none' })
+      return
+    }
+    wx.navigateTo({ url: `/pages/profile-review/profile-review?orderId=${id}` })
   }
 })

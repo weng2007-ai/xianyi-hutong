@@ -113,12 +113,27 @@ function donationStatusText(status) {
  */
 function categoryText(category) {
   const map = {
-    bedding: '被褥床品',
-    book: '教材书籍',
-    bike: '自行车',
-    daily: '宿舍日用',
+    // 床品类
+    bedding: '被褥床品', bedding_quilt: '被子', bedding_pad: '床垫',
+    bedding_sheet: '床单', bedding_pillow: '枕头',
+    // 书籍类
+    book: '教材书籍', book_textbook: '教材', book_novel: '小说', book_exam: '考研/四六级',
+    // 代步类
+    bike: '自行车', bike_bicycle: '自行车', bike_ebike: '电瓶车', bike_skateboard: '滑板',
+    // 小电子类
     electronic: '电子设备',
+    elec_mouse: '鼠标', elec_keyboard: '键盘', elec_earphone: '耳机',
+    elec_upan: 'U盘/硬盘', elec_powerbank: '充电宝', elec_charger: '充电器/数据线',
+    elec_lamp: '台灯', elec_fan: '风扇', elec_shaver: '剃须刀', elec_toothbrush: '电动牙刷',
+    // 大电子类
+    elec_phone: '手机', elec_tablet: '平板', elec_laptop: '笔记本', elec_monitor: '显示器',
+    // 日用品类
+    daily: '宿舍日用',
+    daily_hualushui: '花露水', daily_washing: '洗衣液', daily_hanger: '衣架',
+    daily_kettle: '水壶', daily_mirror: '镜子', daily_storage: '收纳',
+    // 衣物（保留兼容）
     clothes: '衣物',
+    // 其他
     other: '其他'
   }
   return map[category] || '其他'

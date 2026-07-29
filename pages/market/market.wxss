@@ -1,73 +1,108 @@
-/* pages/market/market.wxss - 二手市集专属样式 */
+/* pages/market/market.wxss - 二手市集艺术风格样式 */
 
 .market-page {
-  padding: 0 24rpx 120rpx;
+  padding: 0 24rpx 160rpx;
 }
 
 /* ========== 搜索栏 ========== */
 .search-bar {
-  padding: 16rpx 0;
+  padding: 24rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(180deg, #F0F9EB 0%, rgba(240, 249, 235, 0.98) 100%);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
 }
 
 .search-input {
-  background: #FFFFFF;
-  border-radius: 48rpx;
-  padding: 12rpx 28rpx;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12rpx);
+  border-radius: 64rpx;
+  padding: 22rpx 36rpx;
   display: flex;
   align-items: center;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8rpx 28rpx rgba(82, 196, 26, 0.1);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus-within {
+  box-shadow: 0 8rpx 32rpx rgba(82, 196, 26, 0.15);
+  border-color: rgba(82, 196, 26, 0.2);
 }
 
 .search-icon {
-  font-size: 28rpx;
-  margin-right: 12rpx;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  color: #8F959E;
 }
 
 .search-field {
   flex: 1;
   font-size: 28rpx;
+  color: #1F2329;
 }
 
 .search-clear {
-  color: #8C8C8C;
-  font-size: 28rpx;
+  color: #BFBFBF;
+  font-size: 32rpx;
   padding: 0 8rpx;
 }
 
 /* ========== 分类筛选 ========== */
 .category-bar {
   white-space: nowrap;
-  padding: 16rpx 0;
+  padding: 24rpx 0;
+  margin-bottom: 8rpx;
 }
 
 .category-item {
   display: inline-block;
-  padding: 12rpx 28rpx;
+  padding: 18rpx 36rpx;
   margin-right: 16rpx;
-  background: #FFFFFF;
-  border-radius: 48rpx;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12rpx);
+  border-radius: 56rpx;
   font-size: 26rpx;
-  color: #595959;
+  color: #646A73;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.category-item:active {
+  transform: scale(0.95);
 }
 
 .category-item.active {
-  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 40%, #95DE64 100%);
   color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 10rpx 32rpx rgba(82, 196, 26, 0.4);
+  border: none;
 }
 
 /* ========== 排序栏 ========== */
 .sort-bar {
   display: flex;
-  padding: 16rpx 0;
-  border-bottom: 1rpx solid #F0F0F0;
+  padding: 20rpx 0;
+  margin-bottom: 8rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
 }
 
 .sort-item {
   flex: 1;
   text-align: center;
   font-size: 26rpx;
-  color: #595959;
-  padding: 8rpx 0;
+  color: #646A73;
+  padding: 14rpx 0;
+  transition: all 0.2s ease;
+  font-weight: 400;
+  position: relative;
 }
 
 .sort-item.active {
@@ -75,33 +110,60 @@
   font-weight: 600;
 }
 
+.sort-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #52C41A, #95DE64);
+  border-radius: 3rpx;
+  box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.3);
+}
+
 /* ========== 商品列表 ========== */
 .product-list {
-  padding-top: 16rpx;
+  padding-top: 8rpx;
 }
 
 .product-item {
   display: flex;
-  background: #FFFFFF;
-  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  border-radius: 28rpx;
   overflow: hidden;
-  margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+}
+
+.product-item:active {
+  transform: translateY(-4rpx) scale(0.99);
+  box-shadow: 0 20rpx 56rpx rgba(0, 0, 0, 0.08);
 }
 
 .product-img {
-  width: 220rpx;
-  height: 220rpx;
+  width: 260rpx;
+  height: 260rpx;
+  flex-shrink: 0;
+  display: block;
+}
+
+.product-img-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 80rpx;
-  flex-shrink: 0;
+  font-size: 96rpx;
+  background: linear-gradient(135deg, #F6FFED 0%, #D9F7BE 100%);
 }
 
 .product-info {
   flex: 1;
-  padding: 20rpx;
+  padding: 28rpx;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -110,17 +172,20 @@
 
 .product-title {
   font-size: 30rpx;
-  font-weight: 500;
+  font-weight: 600;
+  color: #1F2329;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  line-height: 1.5;
+  letter-spacing: 0.5rpx;
 }
 
 .product-meta {
   display: flex;
   gap: 12rpx;
-  margin: 12rpx 0;
+  margin: 16rpx 0;
 }
 
 .product-bottom {
@@ -130,33 +195,57 @@
 }
 
 .product-location {
-  font-size: 22rpx;
-  color: #8C8C8C;
+  font-size: 24rpx;
+  color: #8F959E;
+  font-weight: 300;
+}
+
+.price {
+  color: #FF4D4F;
+  font-weight: 700;
+}
+
+.price .price-symbol {
+  font-size: 28rpx;
+}
+
+.price .price-integer {
+  font-size: 44rpx;
 }
 
 /* ========== 加载状态 ========== */
 .loading-more, .no-more {
   text-align: center;
-  padding: 24rpx;
-  color: #8C8C8C;
+  padding: 40rpx;
+  color: #BFBFBF;
   font-size: 24rpx;
+  font-weight: 300;
+  letter-spacing: 2rpx;
 }
 
 /* ========== 悬浮发布按钮 ========== */
 .fab-btn {
   position: fixed;
-  right: 32rpx;
-  bottom: 180rpx;
-  width: 120rpx;
-  height: 120rpx;
+  right: 40rpx;
+  bottom: 220rpx;
+  width: 136rpx;
+  height: 136rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 30%, #95DE64 100%);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26rpx;
-  font-weight: 500;
-  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.4);
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 0 20rpx 48rpx rgba(82, 196, 26, 0.45), inset 0 2rpx 0 rgba(255, 255, 255, 0.3);
   z-index: 99;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 2rpx;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.fab-btn:active {
+  transform: scale(0.85) translateY(6rpx);
+  box-shadow: 0 10rpx 24rpx rgba(82, 196, 26, 0.4);
 }

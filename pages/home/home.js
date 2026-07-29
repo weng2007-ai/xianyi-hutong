@@ -56,6 +56,7 @@ Page({
     this.loadStats()
     this.loadNotices()
     this.loadRecommend()
+    app.updateUnreadCount()
   },
 
   /**
